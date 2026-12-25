@@ -4,9 +4,11 @@
 
 # Noite infeliz
 
-Jogo de Natal em 3D, para o navegador, todo falado em português. Começa fofo. Só começa.
+Jogo de Natal em 3D, para o navegador, todo falado em português, em duas temporadas. Começa fofo. Só começa.
 
 **[Jogar agora](https://luciaocchialini-cmyk.github.io/noite-infeliz/)**
+
+## Temporada 1: Noite Infeliz
 
 Você é o Papai Noel. A última casa da noite é a da Lia, que acorda, conversa e pede um presente. Você voa até o shopping, busca e volta. Ela abre, não gosta e faz birra. Aí a casa vira um esconde-esconde de terror, e só a palavra escondida em três enigmas abre a porta.
 
@@ -19,6 +21,21 @@ Você é o Papai Noel. A última casa da noite é a da Lia, que acorda, conversa
 - Passeio de trenó, shopping e fuga da casa em primeira pessoa
 - Três presentes diferentes, que mudam as falas e o brinquedo assombrado
 - Álbum de diálogos: cada partida mostra uma parte deles
+
+## Temporada 2: Polo Morte
+
+Um ano depois, a Lia viaja escondida no saco e desembarca no Polo Norte. Tem ceia, tem síndico, tem carteiro pinguim. E tem gente aparecendo embrulhada para presente, com um laço que ninguém consegue abrir. O prazo acaba à meia-noite.
+
+| | |
+|---|---|
+| ![O trenó chega ao Polo Norte](imagens/t2-polo.jpg) | ![Oficina de brinquedos, com a inventora e a máquina de embrulhar](imagens/t2-oficina.jpg) |
+| ![Papai Noel e Lia na nevasca, entre meias penduradas](imagens/t2-nevasca.jpg) | ![Labirinto de presentes no escuro](imagens/t2-labirinto.jpg) |
+
+- 13 capítulos e 150 diálogos novos, todos com voz
+- Vila, oficina, correio, floresta, casa do Papai Noel e outros lugares que é melhor não contar
+- Pistas no caderno da Lia, e um enigma diferente para cada pessoa embrulhada
+- Você joga com o Papai Noel e também com a Lia
+- Dá para jogar direto, sem terminar a primeira
 
 ## Como jogar
 
@@ -41,7 +58,7 @@ O progresso fica salvo no navegador em que você joga.
 - **Android e computador (Chrome ou Edge):** abra o jogo e use o botão **Instalar**, no alto da tela de título.
 - **iPhone e iPad (Safari):** toque em **Compartilhar** e em **Adicionar à Tela de Início**.
 
-Depois de instalado, ele baixa os sons (17 MB) e abre até sem internet.
+Depois de instalado, ele baixa os sons (32 MB) e abre até sem internet.
 
 ## Rodar no computador
 
@@ -58,13 +75,14 @@ Depois, abra `http://localhost:8000`.
 - `index.html`: a página
 - `js/roteiro.js`: todas as falas e os 100 diálogos
 - `js/cenas/`: título, voo, sala, shopping, terror e final
+- `js/t2/`: a temporada 2 inteira, com as falas em `js/t2/roteiro2.js` (cuidado, tem spoiler)
 - `js/arte/`: personagens, casa, cidade e lojas, tudo desenhado em código
 - `js/motor.js`: câmera, luz, contorno e efeitos de tela
 - `js/som.js` e `som/`: vozes, músicas e efeitos. `js/indice_som.js` diz onde cada som está
 - `js/app.js`, `sw.js` e `manifest.webmanifest`: instalação e uso sem internet
 - `icones/` e `imagens/`: logo, ícones e fotos
 
-Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`.
+Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`.
 
 ## Créditos
 

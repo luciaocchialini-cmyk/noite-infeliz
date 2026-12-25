@@ -53,7 +53,7 @@ export const NOS2 = {
     ato: 6, quem: 'lia', h: 'pensando', pisca: true,
     fala: 'Papai Noel... e você? O que você quer ganhar de Natal?',
     opcoes: [
-      op(107, 'Eu? Ah... biscoito.', 'Você piscou. Você pisca quando mente.', { h: 'desconfiada', hn: 'pensando' }),
+      op(107, 'Quem, eu? Biscoito.', 'Você piscou. Você pisca quando mente.', { h: 'desconfiada', hn: 'pensando' }),
       op(108, 'Papai Noel não pede. Papai Noel entrega.', 'Então ninguém nunca perguntou? Em mil e setecentos anos?!', { h: 'chocada', hn: 'orgulho' }),
       op(109, 'Paz na Terra e um banco com almofada.', 'Isso é resposta de miss. Eu quero a de verdade.', { h: 'ironia', hn: 'feliz' }),
     ],
@@ -93,7 +93,7 @@ export const NOS2 = {
     ato: 6, quem: 'lia', h: 'maravilhada', pisca: true,
     fala: 'Que relógio gigante! O que acontece quando ele bate meia-noite?',
     opcoes: [
-      op(119, 'O Natal acaba.', 'Acaba, acaba? Não sobra nem um pedacinho?', { h: 'triste', hn: 'serio' }),
+      op(119, 'Acaba o Natal.', 'Acaba, acaba? Não sobra nem um pedacinho?', { h: 'triste', hn: 'serio' }),
       op(120, 'O que ficou embrulhado só abre no ano que vem.', 'Um ano inteiro no escuro? Coitado do presente!', { h: 'chocada', hn: 'serio' }),
       op(121, 'Nada de mais. Ele faz blém.', 'Você piscou. O que acontece de verdade?', { h: 'desconfiada', hn: 'pensando' }),
     ],
@@ -178,7 +178,7 @@ export const NOS2 = {
     ato: 7, quem: 'noemia', h: 'fofa',
     fala: 'Feliz Natal, meu velho. Este ano eu caprichei.',
     opcoes: [
-      op(146, 'É meia, não é?', 'É... É meia.', { h: 'triste', hn: 'tedio' }),
+      op(146, 'É uma meia, não é?', 'Pois é. Outra meia.', { h: 'triste', hn: 'tedio' }),
       op(147, 'Que lindo! Depois eu abro.', 'Você disse isso em 1743. Eu ainda estou esperando.', { h: 'triste', hn: 'feliz', vr: 'Você disse isso em mil setecentos e quarenta e três. Eu ainda estou esperando.' }),
       op(148, 'Vou guardar junto com os outros!', 'Eu sei, meu velho. Sou eu que tiro o pó deles.', { h: 'triste', hn: 'orgulho' }),
     ],
@@ -265,7 +265,7 @@ export const NOS2 = {
     opcoes: [
       op(173, 'Um carimbo maior.', 'O laço apertou. E o pacote me chutou!', { h: 'surpresa', hn: 'pensando', certo: false }),
       op(174, 'Crescer.', 'Não abriu. E eu acho que ele ficou ofendido.', { h: 'medo', hn: 'pensando', certo: false }),
-      op(175, 'Colo.', 'Colo! Pega ele, Papai Noel! Com jeitinho, que ele é síndico!', { h: 'feliz', hn: 'fofa', certo: true }),
+      op(175, 'Um colo.', 'Colo! Pega ele, Papai Noel! Com jeitinho, que ele é síndico!', { h: 'feliz', hn: 'fofa', certo: true }),
     ],
   },
   carta_evaristo: {
