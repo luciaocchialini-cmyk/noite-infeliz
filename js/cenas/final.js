@@ -50,7 +50,7 @@ async function quintal(J, curto) {
 }
 
 // ───────────── dentro da casa ─────────────
-class Casinha extends Sala {
+export class Casinha extends Sala {
   constructor(J, casa) { super(J, casa); this.fai2 = new Faiscas(260); this.cena.add(this.fai2.obj); this.avesso(1); }
   logica(dt, t) { super.logica(dt, t); this.fai2.update(dt, this.J.motor.H); }
   // 1 = casa rabiscada, 0 = casa de boneca
@@ -85,7 +85,7 @@ async function dentro(J) {
 }
 
 // ───────────── amanhecer ─────────────
-class Aurora extends Cena {
+export class Aurora extends Cena {
   constructor(J) {
     super(J, 38); const s = this.cena; this.nt = noite(s, { perto: true }); const u = this.nt.ceu.userData.u; u.a.value.set('#4f79c8'); u.m.value.set('#e6929a'); u.b.value.set('#ffbd93'); u.h.value.set('#ffe6a8'); u.e.value = 0.12; s.fog.color.set('#ffc6a2'); s.fog.near = 60; s.fog.far = 260; s.background = new THREE.Color('#ffc6a2'); this.nt.hemi.color.set('#ffe4d0'); this.nt.hemi.groundColor.set('#b87a9a'); this.nt.hemi.intensity = 1.35; this.nt.sol.color.set('#ffdca0'); this.nt.sol.intensity = 1.9; this.nt.sol.position.set(6, 8, 14); this.nt.contra.color.set('#ff9a8a'); this.nt.lua.visible = this.nt.hor.visible = false; this.nt.neve.obj.visible = false; const h = horizonte('#b06a8c', '#cf8f94', '#ffc6a2'); h.position.y = -14; h.scale.x = 3; s.add(h); const sol = lua(44, '#fff0b0'); sol.position.set(0, 14, 188); sol.rotation.y = Math.PI; sol.userData.disco.visible = false; const disco = new THREE.Mesh(new THREE.CircleGeometry(20, 48), new THREE.MeshBasicMaterial({ color: '#fff4cc', fog: false, depthWrite: false })); disco.renderOrder = -9; sol.add(disco); s.add(sol);
     this.nuv = Array.from({ length: 13 }, (_, i) => { const m = nuvem(i + 3, i % 3 ? '#fff1ea' : '#ffdfd4', 2.2 + (i % 4) * 0.9, false, 0.34, 0.24); m.position.set(((i * 37) % 60) - 30, -7 - ((i * 13) % 9), i * 16 - 40); m.material.fog = true; s.add(m); return m; }); this.noel = criaNoel(); this.com = criaComitiva({ noel: this.noel }); s.add(this.com.g); this.atores.noel = this.noel; this.atores.cleide = this.com.cleide; for (const r of this.com.renas) r.vel = 9; this.com.g.traverse((o) => { if (o.isSprite) o.material.opacity *= 0.25; if (o.isPointLight) o.intensity *= 0.3; }); this.fai = new Faiscas(200); s.add(this.fai.obj); this.vai = 0; this.fum = new Faiscas(20, { aditivo: false, tex: fumacaTex() });
