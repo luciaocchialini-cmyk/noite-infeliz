@@ -1,0 +1,76 @@
+{
+  "name": "Noite infeliz",
+  "short_name": "Noite infeliz",
+  "description": "Jogo de Natal em 3D, em português. Você é o Papai Noel, a Lia não gosta do presente e a entrega vira um esconde-esconde de terror.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#140a18",
+  "theme_color": "#140a18",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icones/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/app-adaptavel-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/app-adaptavel-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "imagens/sala.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Conversa com a Lia na sala"
+    },
+    {
+      "src": "imagens/terror.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Fuga com a lanterna"
+    },
+    {
+      "src": "imagens/celular-titulo.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Tela de título no celular"
+    },
+    {
+      "src": "imagens/celular-terror.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Fuga com a lanterna no celular"
+    }
+  ]
+}

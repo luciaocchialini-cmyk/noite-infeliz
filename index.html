@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noite infeliz</title>
+<meta name="description" content="Jogo de Natal em 3D, em português. Você é o Papai Noel, a Lia não gosta do presente e a entrega vira um esconde-esconde de terror.">
+<meta name="claude:search" content="Jogo de Natal em 3D, em português. Você é o Papai Noel: voa de trenó, conversa com a Lia, busca o presente dela no shopping e entrega. Ela não gosta, faz birra, e a casa vira um esconde-esconde de terror com enigmas. São 100 diálogos com voz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a18">
+<link rel="icon" href="icones/aba-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icones/aba.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="icones/app-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noite infeliz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Noite infeliz">
+<meta property="og:description" content="Um jogo de Natal que começa fofo. Só começa.">
+<meta property="og:image" content="https://luciaocchialini-cmyk.github.io/noite-infeliz/imagens/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<canvas id="tela" tabindex="-1" aria-label="Cena do jogo em 3D"></canvas>
+<div id="ui"></div>
+<div class="carga" id="carga" role="status" aria-live="polite">
+  <img class="mascote" src="icones/mascote.svg" width="176" height="214" alt="">
+  <div class="fio"><svg viewBox="0 0 330 46" aria-hidden="true"><path d="M4 8Q165 48 326 8" fill="none" stroke="#5a4a68" stroke-width="3"/><g id="lamps"></g></svg></div>
+  <p id="cargatxt">Acendendo o pisca-pisca…</p>
+</div>
+<script>
+(function () { var g = document.getElementById('lamps'), s = '', c = ['#e8504a', '#ffc24a', '#58c96b', '#4fa8ff', '#e8618c']; for (var i = 0; i < 11; i++) { var u = (i + 0.5) / 11, x = 4 + u * 322, y = 8 + 80 * u * (1 - u); s += '<g transform="translate(' + x + ' ' + y + ')"><rect x="-3" y="-2" width="6" height="6" rx="1.500" fill="#5a4a68"/><ellipse class="lamp" data-c="' + c[i % 5] + '" cx="0" cy="11" rx="6" ry="8.500" fill="#33243c"/></g>'; } g.innerHTML = s;
+  window.acende = function (u, t) { var l = document.querySelectorAll('.lamp'); for (var i = 0; i < l.length; i++) l[i].setAttribute('fill', i < Math.round(u * l.length) ? l[i].getAttribute('data-c') : '#33243c'); if (t) document.getElementById('cargatxt').textContent = t; };
+  window.acende(0.09); window.addEventListener('error', function (e) { if (!window.jogo && e.message) window.acende(0, 'Não consegui abrir o jogo neste navegador. Tente recarregar a página ou usar outro navegador.'); }); })();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

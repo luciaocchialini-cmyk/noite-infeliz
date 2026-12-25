@@ -1,0 +1,93 @@
+// O trenó: prólogo com a carta, entrega nas chaminés, ida ao shopping e volta na tempestade.
+import * as THREE from '../../vendor/three.module.min.js';
+import { Cena } from '../base.js';
+import { V } from '../arte/geo.js';
+import { MAT, CLIMA, Faiscas, halo, tela } from '../arte/materiais.js';
+import { Cidade } from '../arte/cidade.js';
+import { criaNoel } from '../arte/gente.js';
+import { criaComitiva } from '../arte/bichos.js';
+import { geoBiscoito, criaDrone, criaPipa, criaUrubu, criaNuvemBrava, Raio } from '../arte/ceucoisas.js';
+import { malha } from '../arte/materiais.js';
+import { Kit, presente } from '../arte/geo.js';
+import { clima, noite, Fora } from './noite.js';
+
+const lim = (x, a, b) => Math.min(b, Math.max(a, x)), suave = (k, dt) => 1 - Math.exp(-k * dt);
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = V(), _s = V();
+let cidade; // montada uma vez só
+const PC = [['#e2504f', '#ffe08a'], ['#2f8f86', '#ffffff'], ['#7a5ab0', '#ffd9ea'], ['#4f86c6', '#ffe08a'], ['#ef7fa5', '#ffffff']];
+const alvoTex = () => tela(256, 256, (g) => { g.translate(128, 128); g.lineWidth = 15; g.strokeStyle = '#ffe28a'; g.setLineDash([44, 28]); g.beginPath(); g.arc(0, 0, 100, 0, 7); g.stroke(); g.setLineDash([]); g.lineWidth = 7; g.strokeStyle = '#fff'; g.beginPath(); g.arc(0, 0, 70, 0, 7); g.stroke(); });
+
+class Voo extends Cena {
+  constructor(J, { tempestade = false } = {}) {
+    super(J, 46); this.temp = tempestade; const s = this.cena; this.nt = noite(s, { tempestade }); cidade ||= new Cidade(5); this.cid = cidade; s.add(cidade.g); this.noel = criaNoel(); this.noel.humor('feliz'); this.com = criaComitiva({ noel: this.noel }); s.add(this.com.g); this.atores.noel = this.noel; this.atores.cleide = this.com.cleide;
+    this.x = 0; this.y = 8.2; this.vx = this.vy = 0; this.vel = 17; this.dist = 0; this.obj = []; this.livres = { drone: [], pipa: [], urubu: [], nuvem: [] }; this.voo = 'cena'; this.pres = 0; this.bisc = 0; this.batidas = 0; this.invenc = 0; this.espera = 0; this.vento = 0;
+    this.nB = 48; this.iB = new THREE.InstancedMesh(geoBiscoito(), MAT.base, this.nB); this.iB.frustumCulled = false; this.iB.instanceMatrix.setUsage(THREE.DynamicDrawUsage); s.add(this.iB); this.bs = Array.from({ length: this.nB }, () => ({ on: false, p: V(), f: 0 })); this.poeB();
+    this.fai = new Faiscas(220); s.add(this.fai.obj); this.pk = PC.map(([a, b]) => { const k = new Kit(); presente(k, 0.62, 0.56, 0.62, a, b); const m = malha(k, { contorno: 0.02, sombra: false }); m.visible = false; s.add(m); return { m, on: false }; }); this.ip = 0;
+    const t = alvoTex(); this.marcas = Array.from({ length: 5 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, fog: false })); m.visible = false; m.renderOrder = 15; s.add(m); const h = halo('#ffd45e', 5, 0.5); h.visible = false; s.add(h); return { m, h }; }); this.raios = [new Raio(), new Raio(), new Raio()]; for (const r of this.raios) s.add(r.g); this.trilha = 0; this.atras(1);
+  }
+  // câmera de quem pilota, atrás e acima
+  atras(corta) { const f = () => { const k = this.retrato ? 1 : 1; this.de.set(this.x * 0.62, this.y + 5.6 * k, -9.4); this.para.set(this.x * 0.74, this.y + 0.15, 8); this.kCam = 7; }; this.segueCam = f; f(); this.fovAlvo = 48; if (corta) { this._de.copy(this.de); this._pa.copy(this.para); this.fovAt = 48; } }
+  poeB() { let n = 0; for (const b of this.bs) { if (!b.on) continue; _e.set(0, this.t * 2.6 + b.f, 0.2); _q.setFromEuler(_e); _p.copy(b.p); _p.y += Math.sin(this.t * 3 + b.f) * 0.14; _s.setScalar(1.12); this.iB.setMatrixAt(n++, _m.compose(_p, _q, _s)); } this.iB.count = n; this.iB.instanceMatrix.needsUpdate = true; }
+  linhaB(x, y, z, n, dx = 0, onda = 0) { for (let i = 0; i < n; i++) { const b = this.bs.find((q) => !q.on); if (!b) return; b.on = true; b.p.set(lim(x + dx * i + Math.sin(i * 0.8) * onda, -8, 8), y + Math.sin(i * 0.6) * onda * 0.3, z + i * 2.5); b.f = i * 0.5; } }
+  bicho(tipo, x, y, z, amp = 0) { let g = this.livres[tipo].pop(); if (!g) { this._c = (this._c || 0) + 1; g = { drone: criaDrone, pipa: criaPipa, urubu: criaUrubu, nuvem: criaNuvemBrava }[tipo](this._c); this.cena.add(g); } g.visible = true; this.obj.push({ g, tipo, pos: V(x, y, z), x0: x, amp, f: Math.random() * 6, r: g.userData.raio, novo: true }); }
+  // sorteia o próximo trecho de obstáculos e biscoitos
+  onda(z) {
+    const r = Math.random, x = (r() - 0.5) * 14, y = 7 + r() * 3.2, T = this.temp, k = r(), dif = Math.min(1, this.dist / 600); if (this.nOnda === undefined) this.nOnda = 0; const n = this.nOnda++;
+    if (n < 2) return this.linhaB(n ? 5 : -5, 8.2, z, 6, 0, 0.6); const tipo = T ? ['nuvem', 'nuvem', 'drone'][(r() * 3) | 0] : ['drone', 'pipa', 'urubu'][n % 3];
+    if (k < 0.34) { this.linhaB(x, y, z, 6, (r() - 0.5) * 1.6, 1); if (r() < 0.5 + dif * 0.4) this.bicho(tipo, -x * 0.7, y, z + 8, 1.6); } else if (k < 0.72) { const l = r() < 0.5 ? -1 : 1; this.bicho(tipo, l * 3.4, y, z, 0.8); this.bicho(tipo, l * 7, y + 0.4, z + 2, 0.6); this.linhaB(-l * 3.6, y, z - 4, 5, 0, 0.4); } else { this.bicho(tipo, x, y, z, 2.6); this.linhaB(x, y + (r() < 0.5 ? 2.4 : -2), z - 3, 4); if (dif > 0.5) this.bicho(tipo, -x, y - 0.5, z + 7, 2); }
+  }
+  pilota(dt) {
+    const J = this.J, e = this.voo === 'jogo' ? J.ent.eixo() : { x: -this.x * 0.3, y: (8.6 - this.y) * 0.3 }, k = suave(6.5, dt); if (this.temp && this.voo === 'jogo') { this.vento = Math.sin(this.t * 0.55) * 3.4 + Math.sin(this.t * 1.7) * 1.2; } else this.vento *= 0.96;
+    this.vx += (-e.x * 12.5 + this.vento - this.vx) * k; this.vy += (e.y * 8 - this.vy) * k; this.x = lim(this.x + this.vx * dt, -8.8, 8.8); this.y = lim(this.y + this.vy * dt, 5.7, 11.6); if (Math.abs(this.x) > 8.75) this.vx *= 0.5; const g = this.com.g; g.position.set(this.x, this.y - 0.8 + Math.sin(this.t * 1.7) * 0.09, 0); g.rotation.z += (-this.vx * 0.042 - g.rotation.z) * suave(8, dt); g.rotation.y += (this.vx * 0.028 - g.rotation.y) * suave(8, dt); g.rotation.x += (-this.vy * 0.035 - g.rotation.x) * suave(8, dt); if (this.gira > 0) { this.gira -= dt; g.rotation.y += Math.sin(this.gira * 22) * 0.35 * this.gira; }
+  }
+  logica(dt, t) {
+    const J = this.J, alt = J.motor.H, dz = this.vel * dt; this.dist += dz; this.cid.anda(dz); this.cid.update(t, alt); this.nt.update(dt, t, this.cam, alt); this.pilota(dt); this.com.update(dt); this.fai.update(dt, alt); this.invenc -= dt; this.espera -= dt;
+    // brilho atrás do trenó
+    if ((this.trilha -= dt) < 0) { this.trilha = 0.045; for (const s of [-0.58, 0.58]) this.fai.solta(_p.set(this.x + s, this.y - 0.55, -1.5), 1, { cor: ['#ffe9a8', '#ffc24a', '#ffffff'], vel: 0.6, sobe: 0.1, dur: 0.9, tam: 0.3, g: -0.8 }); } const F = this.fai; for (let i = 0; i < F.n; i++) F.P[i * 3 + 2] -= dz * 0.55;
+    if (this.voo === 'jogo') { if (this.prox === undefined) this.prox = 0; this.prox -= dz; if (this.prox <= 0) { this.onda(98); this.prox = this.temp ? 20 : 22; } if (J.ent.apertou('agir') || J.ent.apertou('tique')) this.lanca(); if (this.temp && (this.pr = (this.pr ?? 2) - dt) < 0) { const r = this.raios.find((q) => q.t < 0); if (r) { r.avisa(lim(this.x + (Math.random() - 0.4) * 5, -8, 8), 2 + this.vel * 1.15); this.pr = 1.5 + Math.random() * 1.3; } } }
+    for (const r of this.raios) if (r.update(dt, dz)) { J.som.toca('trovao', { vol: 0.9 }); this.nt.relampago(0.7); J.motor.chacoalha(0.016, 0.3); if (Math.abs(r.x - this.x) < 1.9 && this.voo === 'jogo') this.bate('raio'); }
+    for (const b of this.bs) { if (!b.on) continue; b.p.z -= dz; if (b.p.z < -9) { b.on = false; continue; } const X = b.p.x - this.x, Y = b.p.y - this.y - 0.2; if (b.p.z < 6 && b.p.z > -1.6 && Math.abs(X) < 1.75 && Math.abs(Y) < 1.9) { b.on = false; this.bisc++; J.ui.conta('bisc', this.bisc); J.som.toca('biscoito', { vol: 0.75, tom: 1 + Math.min(12, (this.seq = t - (this.ub || 0) < 0.8 ? (this.seq || 0) + 1 : 0)) * 0.045 }); this.ub = t; F.solta(b.p, 9, { cor: ['#ffe0a0', '#d9984f', '#ffffff'], vel: 3, sobe: 3, dur: 0.55, tam: 0.32 }); if (!this.dBisc && this.voo === 'jogo' && !this.temp) { this.dBisc = 1; J.dlg.solta('voo_bisc'); } } } this.poeB();
+    for (let i = this.obj.length - 1; i >= 0; i--) { const o = this.obj[i], g = o.g; o.pos.z -= dz * (o.tipo === 'pipa' ? 1 : 1.12); if (o.caiu) { o.vy = (o.vy || 4) - 12 * dt; o.pos.y += o.vy * dt; g.rotation.x += dt * 7; } g.position.copy(o.pos); g.userData.mexe(o, dt, t); if (o.novo && o.pos.z < 62) { o.novo = false; if (o.tipo === 'drone' && !this.dDrone && !this.temp) { this.dDrone = J.dlg.solta('voo_drone') ? 1 : 0; } if (o.tipo === 'urubu') J.som.toca('urubu', { vol: 0.35 }); } const Z = o.pos.z; if (!o.caiu && this.voo === 'jogo' && this.invenc < 0 && Z > -1.8 && Z < 5.6 && Math.abs(o.pos.x - this.x) < o.r + 0.85 && Math.abs(o.pos.y - this.y - 0.1) < o.r + 0.75) { o.caiu = o.tipo !== 'nuvem'; this.bate(o.tipo); } if (Z < -14) { g.visible = false; g.rotation.set(0, 0, 0); this.livres[o.tipo].push(g); this.obj.splice(i, 1); } }
+    this.chama(t); for (const p of this.pk) if (p.on) { p.u += dt / p.dur; const u = Math.min(1, p.u); p.a.z -= dz * 0; const al = p.alvo; _p.set(al.a.x, al.a.y, al.a.z + al.q.z); if (!p.cai) { p.m.position.lerpVectors(p.a, _p, u); p.m.position.y += Math.sin(u * Math.PI) * 2.6; } p.m.rotation.x += dt * 9; p.m.rotation.y += dt * 5; if (u >= 1) { p.on = false; p.m.visible = false; this.chegou(_p); } }
+    if (this.extra) this.extra(dt, t);
+  }
+  bate(tipo) { const J = this.J; this.invenc = 1.5; this.batidas++; this.gira = 0.8; const p = tipo === 'raio' ? 4 : 3, q = Math.min(p, this.bisc); this.bisc -= q; J.ui.conta('bisc', this.bisc); J.som.toca('batida'); J.motor.chacoalha(0.035, 0.45); this.noel.humor('chocada'); this.com.cleide.humor('bravo'); J.espera(1.4).then(() => { if (this.voo === 'jogo') this.noel.humor('feliz'); }); this.fai.solta(V(this.x, this.y + 0.6, 2), 26, { cor: q ? ['#d9984f', '#ffe0a0', '#ffffff'] : ['#ffffff', '#ffd45e'], vel: 6, sobe: 5, dur: 0.9, tam: 0.42 }); if (this.batidas <= 3) J.dlg.solta('voo_bate' + this.batidas, { corta: true }); }
+  // chaminés ao alcance e os alvos dourados
+  chama(t) {
+    const L = this.voo === 'jogo' && !this.temp ? this.cid.chamines().filter((c) => c.z > -3 && c.z < 52).sort((a, b) => a.z - b.z) : []; let m = null, md = 1e9; for (const c of L) { const d = Math.abs(c.x - this.x) + Math.abs(c.z - 7) * 0.55; if (c.z > -1.5 && c.z < 21 && Math.abs(c.x - this.x) < 11.6 && d < md) { m = c; md = d; } } this.mira = m; this.marcas.forEach(({ m: s, h }, i) => { const c = L[i]; s.visible = h.visible = !!c; if (!c) return; const at = c.q === m?.q && c.i === m?.i, k = at ? 3 + Math.sin(t * 12) * 0.3 : 1.7; s.position.set(c.x, c.y + 0.9, c.z).applyMatrix4(this.cam.matrixWorldInverse); s.position.y -= CLIMA.curva.value * s.position.z ** 2; s.position.applyMatrix4(this.cam.matrixWorld); h.position.copy(s.position); s.scale.setScalar(k); s.material.rotation = t * (at ? 2 : 0.7); s.material.opacity = at ? 1 : 0.6; h.material.opacity = at ? 0.75 : 0.3; }); if (!!m !== this._tinha) { this._tinha = !!m; }
+  }
+  lanca() { const J = this.J; if (this.espera > 0 || this.temp) return; this.espera = 0.2; const c = this.mira; if (!c) { J.som.toca('lanca', { vol: 0.4, tom: 0.8 }); if ((this.nErr = (this.nErr || 0) + 1) === 3) J.ui.recado('Chegue perto de uma chaminé com alvo dourado'); return; } c.q.usado[c.i] = true; const p = this.pk[(this.ip = (this.ip + 1) % this.pk.length)]; Object.assign(p, { on: true, u: 0, dur: 0.5, a: V(this.x, this.y + 1, -0.6), alvo: { q: c.q, a: c.q.alvo[c.i] } }); p.m.visible = true; J.som.toca('lanca', { vol: 0.7, tom: 1 + Math.random() * 0.15 }); }
+  chegou(p) { const J = this.J; this.pres++; J.salvo.d.entregas++; J.ui.conta('pres', this.pres); J.som.toca('entregue', { vol: 0.8, tom: 1 + (this.pres % 5) * 0.06 }); this.fai.solta(p, 22, { cor: ['#ffd45e', '#ff6a6a', '#7ae0c0', '#ffffff'], vel: 4, sobe: 6, dur: 0.9, tam: 0.45 }); if (this.pres === 10) { this.noel.humor('maravilhada'); J.som.toca('hoho', { bus: 'voz' }); } }
+  // planos de câmera das conversas em voo
+  plano(tipo, quem) {
+    this.segueCam = null; const { x, y } = this.com.g.position; if (quem === 'cleide' && tipo !== 'noel' && tipo !== 'escolha') { const de = V(x - 1.75, y + 2.35, 0.95), pa = V(x - 0.5, y + 1.4, 3.75); this.corta(de, pa, 38); this.desliza(de.clone().add(V(0.12, -0.05, 0.25)), pa, 0.5); this.com.cleide.olha(this.noel.cabeca); } else if (tipo === 'escolha') { const de = V(x + 4.4, y + 2.3, 4.6), pa = V(x - 0.1, y + 1.25, 1.55); this.corta(de, pa, 40); this.desliza(V(x + 4.1, y + 2.2, 4.8), pa, 0.4); } else { const de = V(x + 0.55, y + 2.0, 2.5), pa = V(x, y + 1.72, -0.1); this.corta(de, pa, 36); this.desliza(V(x + 0.48, y + 1.98, 2.3), pa, 0.5); } this.sobe = this._so = tipo === 'escolha' ? 0.15 : this.retrato ? 0.05 : 0.06; this.noel.olha(quem === 'cleide' || quem === 'noel' ? this.com.cleide.cabeca : null);
+  }
+  livreCam() { this.sobe = 0; this.noel.olha(null); this.com.cleide.olha(null); this.com.cleide.humor('tedio'); this.noel.humor('feliz'); }
+  async joga({ metros, obj, sub, rumo = true }) {
+    const J = this.J, ui = J.ui; this.livreCam(); this.atras(); this.voo = 'jogo'; J.ent.modo = 'terceira'; const d0 = this.dist; ui.hud(true, { pres: this.temp ? null : this.pres, bisc: this.bisc }); ui.objetivo(obj, sub); ui.mostraToques('voo'); if (this.temp) ui.toques.classList.add('some'); const r = rumo ? ui.rumo() : null; J.som.laco('guizos', { vol: 0.32 }); J.som.laco('vento', { vol: this.temp ? 0.55 : 0.22 });
+    await J.vivo(new Promise((ok) => { this.extra = () => { const u = (this.dist - d0) / metros; r?.em(Math.min(1, u)); if (this.temp === false && u > 0.35 && !this.dIso) { this.dIso = J.dlg.solta('voo_isopor') ? 1 : 0; } if (u >= 1) { this.extra = null; ok(); } }; })); r?.tira(); this.voo = 'cena'; ui.mostraToques(null); ui.objetivo(null); J.ent.modo = 'menu'; for (const m of this.marcas) m.m.visible = m.h.visible = false; J.salvo.d.bisc = (J.salvo.d.bisc || 0) + this.bisc; J.salvo.grava();
+  }
+  sai() { super.sai(); for (const o of this.obj) o.g.visible = false; }
+}
+
+let emCurso = null;
+export async function prologo(J) {
+  clima(J, { curva: 0.0022, fx: { iris: 0 } }); const c = (emCurso = new Voo(J)); await J.entra(c); J.som.musica('voo', { vol: 0.55 }); J.som.laco('guizos', { vol: 0.2 }); J.som.laco('vento', { vol: 0.2 }); J.som.prepara(['pro_carta', 'pro_corta', 'carta_f']); const y = c.com.g.position.y; c.segueCam = null; c.corta(V(-13, y + 6, 14), V(0, y + 1, 1), 40); c.desliza(V(-5.5, y + 2.6, 8.5), V(0, y + 1.2, 1.6), 0.55, 36); const cart = J.ui.cartela('Véspera de Natal', 'Falta só uma cartinha.'); J.motor.abre(1); await J.vivo(J.espera(2.7)); cart.remove();
+  // a carta: ele lê o começo e guarda. É aí que tudo dá errado.
+  c.plano('noel', 'noel'); c.noel.olha(null); c.noel.humor('pensando'); await J.vivo(J.espera(0.7)); J.som.toca('papel'); const cx = J.ui.carta(0, { texto: 'Querido Papai Noel, meu nome é Lia, eu tenho 7 anos, e eu ia pedir um brinquedo, mas...' }); let pula; cx.el.onclick = () => pula?.(); const f = J.som.fala('pro_carta', { texto: 'x'.repeat(86) }), an = () => { if (!cx.el.isConnected) return; cx.le(f.t / Math.max(1, f.dur - 0.4)); requestAnimationFrame(an); }; an(); const t = J.ent.ouve((a) => a === 'agir' && pula?.()); await J.vivo(Promise.race([f.fim, new Promise((r) => (pula = r))])); f.para(); t(); J.som.toca('amassa'); cx.tira(); c.noel.humor('orgulho'); await J.dlg.fala('pro_corta'); await J.dlg.conversa('carta'); J.ui.objetivo(null);
+}
+export async function voo1(J) {
+  let c = emCurso; if (!c || J.atual !== c) { clima(J, { curva: 0.0022, fx: { iris: 0 } }); c = new Voo(J); await J.entra(c); J.som.musica('voo', { vol: 0.8 }); c.atras(1); J.motor.abre(0.9); } emCurso = null; J.som.musica('voo', { vol: 0.8 }); c.cid.t.forEach((q) => q.usado.fill(false)); const t = J.ent.toque; J.ui.recado(t ? 'Arraste na esquerda para voar. Toque no presente para soltar.' : 'Voe com WASD ou setas. Solte presentes com E ou espaço.', 6, true); await c.joga({ metros: 780, obj: 'Entregue nas chaminés com alvo dourado', sub: 'Pegue biscoitos: a cada 15, uma vida extra' }); J.dlg.solta('voo_chega', { corta: true }); c.vel = 24; await J.vivo(J.espera(1.4)); const n = c.pres; await J.vivo(J.motor.fecha(0.6)); await pouso(J, {}); J.salvo.d.pres1 = n;
+}
+// pouso no telhado e mergulho na chaminé
+async function pouso(J, { tempestade = false }) {
+  clima(J, { fx: { iris: 0, ...(tempestade ? { vinh: 0.55 } : {}) } }); J.ui.hud(true); const c = new Fora(J, { tempestade, base: 38 }); c.corta(V(-9.5, 3.2, 17), V(-0.6, 5.4, 0), 40); c.desliza(V(-7, 4.6, 16), V(0, 7.2, 0), 0.7, 34); c.com.g.position.set(-26, 17, 9); await J.entra(c); if (tempestade) { c.pisca = 1; c.luzes.u.vermelho.value = 0.5; } J.motor.abre(0.7); await J.vivo(c.pousa({ dur: 2.3 })); await J.vivo(J.espera(0.3));
+  if (tempestade) { c.nt.relampago(0.8); J.som.toca('trovao', { vol: 0.7 }); const cl = c.com.cleide; cl.olha(c.noel.cabeca); const p = c.com.g.position; c.corta(V(p.x - 1.9, p.y + 2.3, p.z + 1.2), V(p.x - 0.5, p.y + 1.45, p.z + 3.8), 36); c.sobe = 0.06; await J.dlg.fala('voo_espera'); c.sobe = 0; }
+  c.corta(V(8.2, 11.3, 3.6), V(1.3, 9.3, -1.2), 34); await J.vivo(c.desce()); const s = V(1.9, 8.9, -0.9).project(c.cam); await J.vivo(J.motor.fecha(0.6, s.x / 2 + 0.5, s.y / 2 + 0.5));
+}
+export async function voo2(J) {
+  clima(J, { curva: 0.0022, fx: { iris: 0 } }); const c = new Voo(J); c.vel = 20; await J.entra(c); J.som.musica('voo', { vol: 0.8 }); c.atras(1); c.x = 0; J.motor.abre(0.8); c.cid.t.forEach((q) => q.usado.fill(false)); const p = J.espera(1).then(() => J.dlg.solta('voo_shop')); void p; await c.joga({ metros: 520, obj: 'Voe até o shopping', sub: 'Dá para entregar mais uns no caminho' }); await J.vivo(J.motor.fecha(0.6)); const { chegada } = await import('./shopping.js'); await chegada(J);
+}
+export async function voo3(J) {
+  clima(J, { curva: 0.0022, fx: { iris: 0, vinh: 0.5, sat: 1.0 } }); const c = new Voo(J, { tempestade: true }); c.vel = 19; await J.entra(c); J.som.musica('tempestade', { vol: 0.8 }); J.som.laco('vento', { vol: 0.5 }); c.plano('escolha', 'cleide'); J.motor.abre(0.8); await J.vivo(J.espera(1.1)); c.nt.relampago(0.8); J.som.toca('trovao', { vol: 0.8 }); c.noel.humor('surpresa'); await J.vivo(J.espera(0.8)); await J.dlg.conversa('tempestade'); await c.joga({ metros: 560, obj: 'Atravesse a tempestade', sub: 'Quando o chão brilhar roxo, saia de baixo' }); c.vel = 24; await J.vivo(J.espera(0.8)); await J.vivo(J.motor.fecha(0.6)); await pouso(J, { tempestade: true });
+}
