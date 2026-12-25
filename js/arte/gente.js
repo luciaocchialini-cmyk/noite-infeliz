@@ -149,9 +149,9 @@ export class Boneco {
 const BAIXO = V(0, -1, 0), _q0 = new THREE.Quaternion(), _e0 = new THREE.Euler();
 
 // ───────────── peças ─────────────
-const luva = (cor, r, punho, rp) => (k, s) => { if (punho) k.anel(rp || r * .95, r * .42, punho, { r: [Math.PI / 2, 0, 0], p: [0, r * .2, 0], a: 8, b: 14 }); k.esf(1, cor, { p: [0, -r * .72, 0], s: [r * .86, r, r * .8] }); k.esf(1, cor, { p: [-s * r * .72, -r * .45, r * .3], s: [r * .36, r * .5, r * .36], r: [0, 0, -s * .7], lod: 1 }); };
-const maozinha = (pele, r, manga) => (k, s) => { if (manga) k.anel(r * 1.0, r * .34, manga, { r: [Math.PI / 2, 0, 0], a: 7, b: 12 }); k.esf(1, pele, { p: [0, -r * .75, 0], s: [r * .92, r, r * .8] }); k.esf(1, pele, { p: [-s * r * .75, -r * .5, r * .3], s: [r * .34, r * .5, r * .34], r: [0, 0, -s * .6], lod: 1 }); };
-const sapato = (cor, L, sola = '#2a2028', cano = 0, corCano = '#fff') => (k) => { k.esf(1, cor, { p: [0, L * .3, L * .32], s: [L * .42, L * .36, L * .72] }); k.cil(L * .34, L * .38, L * .55, cor, { p: [0, L * .5, -.01] }); k.cx(L * .84, L * .13, L * 1.42, sola, { p: [0, L * .06, L * .3], raio: L * .06, seg: 1 }); if (cano) k.anel(L * .37, L * .14, corCano, { p: [0, L * .8, -.01], r: [Math.PI / 2, 0, 0], a: 8, b: 16 }); };
+export const luva = (cor, r, punho, rp) => (k, s) => { if (punho) k.anel(rp || r * .95, r * .42, punho, { r: [Math.PI / 2, 0, 0], p: [0, r * .2, 0], a: 8, b: 14 }); k.esf(1, cor, { p: [0, -r * .72, 0], s: [r * .86, r, r * .8] }); k.esf(1, cor, { p: [-s * r * .72, -r * .45, r * .3], s: [r * .36, r * .5, r * .36], r: [0, 0, -s * .7], lod: 1 }); };
+export const maozinha = (pele, r, manga) => (k, s) => { if (manga) k.anel(r * 1.0, r * .34, manga, { r: [Math.PI / 2, 0, 0], a: 7, b: 12 }); k.esf(1, pele, { p: [0, -r * .75, 0], s: [r * .92, r, r * .8] }); k.esf(1, pele, { p: [-s * r * .75, -r * .5, r * .3], s: [r * .34, r * .5, r * .34], r: [0, 0, -s * .6], lod: 1 }); };
+export const sapato = (cor, L, sola = '#2a2028', cano = 0, corCano = '#fff') => (k) => { k.esf(1, cor, { p: [0, L * .3, L * .32], s: [L * .42, L * .36, L * .72] }); k.cil(L * .34, L * .38, L * .55, cor, { p: [0, L * .5, -.01] }); k.cx(L * .84, L * .13, L * 1.42, sola, { p: [0, L * .06, L * .3], raio: L * .06, seg: 1 }); if (cano) k.anel(L * .37, L * .14, corCano, { p: [0, L * .8, -.01], r: [Math.PI / 2, 0, 0], a: 8, b: 16 }); };
 
 export function gorro(k, r, cor = '#d8322f', pelo = '#fff8ec', h = .42) {
   k.tubo([[0, -.02, 0], [0, h * .36, -.01], [r * .12, h * .74, -.03], [r * .72, h * .98, -.05], [r * 1.36, h * .74, -.04]], (t) => r * (1 - t * .84) * (t < .1 ? 1 : 1), cor, { lados: 18, passos: 20 });
@@ -159,21 +159,21 @@ export function gorro(k, r, cor = '#d8322f', pelo = '#fff8ec', h = .42) {
 }
 
 export function criaNoel(op = {}) {
-  const verm = '#d8322f', pelo = '#fff8ec', pele = '#f7c9a5', preto = '#2b2630', T = new Kit(), C = new Kit(), G = new Kit();
+  const verm = op.roupa || '#d8322f', pelo = op.pelo || '#fff8ec', barba = op.barba || pelo, pele = '#f7c9a5', preto = '#2b2630', T = new Kit(), C = new Kit(), G = new Kit();
   T.torno([[.02, .27], [.3, .29], [.455, .42], [.485, .56], [.45, .74], [.36, .9], [.2, 1.02], [.05, 1.05]], verm, { lados: 32, grad: .22 });
   for (let i = 0; i < 22; i++) { const a = (i / 22) * 6.283; T.esf(1, pelo, { p: [Math.sin(a) * .4, .335 + Math.sin(i * 1.7) * .006, Math.cos(a) * .4], s: [.085, .075, .085], lod: 1, grad: .1 }); }
   for (let i = 0; i < 5; i++) { const y = .42 + i * .125, z = [.46, .487, .465, .415, .33][i]; if (i !== 1) T.esf(1, pelo, { p: [0, y, z - .012], s: [.066, .07, .05], lod: 2, grad: .1 }); }
   T.torno([[.47, .545], [.503, .55], [.507, .6], [.503, .65], [.47, .655]], preto, { lados: 32, suave: false, grad: .1 });
   T.cx(.2, .15, .05, '#f3b63a', { p: [0, .6, .497], raio: .03 }); T.cx(.12, .075, .05, preto, { p: [0, .6, .506], raio: .015 }); T.cx(.03, .1, .05, '#ffd76a', { p: [0, .6, .512], raio: .01, seg: 1 });
   C.esf(1, pele, { s: [.3, .285, .28], lod: 3 }); C.esf(.064, '#f0957a', { p: [0, -.028, .295], grad: .3 }); for (const s of [-1, 1]) { C.esf(1, '#f39a86', { p: [s * .165, -.055, .205], s: [.072, .055, .05] }); C.esf(1, pele, { p: [s * .295, .0, .01], s: [.05, .07, .045] }); }
-  const nuvem = (x, y, z, r, sx = 1, sy = 1) => C.esf(1, pelo, { p: [x, y, z], s: [r * sx, r * sy, r], grad: .2 }); nuvem(0, -.29, .12, .24, 1.08, 1.02); nuvem(0, -.45, .15, .15, 1, 1.1);
+  const nuvem = (x, y, z, r, sx = 1, sy = 1) => C.esf(1, barba, { p: [x, y, z], s: [r * sx, r * sy, r], grad: .2 }); nuvem(0, -.29, .12, .24, 1.08, 1.02); nuvem(0, -.45, .15, .15, 1, 1.1);
   for (let i = 0; i < 9; i++) { const a = Math.PI * (1.06 + (i / 8) * .88), x = Math.cos(a) * .275, y = Math.sin(a) * .27 - .035; nuvem(x, y, .115 + Math.sin((i / 8) * Math.PI) * .045, .092); } for (const s of [-1, 1]) { nuvem(s * .272, .02, .05, .066); nuvem(s * .15, -.44, .12, .105); nuvem(s * .19, -.31, .2, .11); }
   nuvem(0, -.6, .15, .075, 1, 1.35); for (const [x, y, z, r] of [[0, .02, -.14, .2], [-.17, -.02, -.1, .15], [.17, -.02, -.1, .15], [0, -.15, -.14, .15], [-.12, -.16, -.1, .12], [.12, -.16, -.1, .12]]) nuvem(x, y, z, r);
-  for (const s of [-1, 1]) { C.esf(1, pelo, { p: [s * .088, -.112, .288], s: [.112, .05, .06], r: [0, s * .35, -s * .32], grad: .1 }); C.esf(1, pelo, { p: [s * .185, -.128, .245], s: [.062, .035, .04], r: [0, s * .6, s * .35], grad: .1 }); }
-  gorro(G, .285, verm, pelo, .46); if (op.fuligem) for (const p of [[.13, .09, .25], [-.17, -.02, .24]]) C.esf(1, '#6b5a55', { p, s: [.05, .03, .02], grad: 0 });
+  for (const s of [-1, 1]) { C.esf(1, barba, { p: [s * .088, -.112, .288], s: [.112, .05, .06], r: [0, s * .35, -s * .32], grad: .1 }); C.esf(1, barba, { p: [s * .185, -.128, .245], s: [.062, .035, .04], r: [0, s * .6, s * .35], grad: .1 }); }
+  if (op.gorro) op.gorro(G); else gorro(G, .285, verm, pelo, .46); op.extra?.(T, C); if (op.fuligem) for (const p of [[.13, .09, .25], [-.17, -.02, .24]]) C.esf(1, '#6b5a55', { p, s: [.05, .03, .02], grad: 0 });
   return new Boneco({ alt: 1.1, cabY: 1.235, cabZ: .02, tronco: T, cabecaKit: C, chapeu: G, chapeuP: [0, .205, -.03], cab: [.3, .285, .28], omb: .375, ombX: .315, ombY: .85, quadY: .36, quadX: .17, compB: .5, rBraco: [.112, .088], corBraco: verm, rPerna: [.13, .11], corPerna: verm, peX: .175, tornoz: .17, passo: .22, cad: 4.6, passoV: 1.8, contorno: .011,
-    mao: luva('#2e7d57', .1, pelo, .088), pe: sapato(preto, .2, '#1b161c', 1, pelo),
-    rosto: { pele, iris: '#3f6ea8', olho: { x: .102, y: .055, rx: .056, ry: .07, rz: .04, iris: .6 }, sobr: { cor: pelo, w: .06, e: .02, x: .108, y: .146, contorno: .007, sai: .8 }, boca: { y: -.19, w: .085, h: .1, a: .3, b: .4, c: .335, labio: '#a3423a', dentes: true, eps: .006, traco: .007 } } });
+    mao: op.mao || luva(op.luva || '#2e7d57', .1, pelo, .088), pe: sapato(preto, .2, '#1b161c', 1, pelo),
+    rosto: { pele, iris: op.iris || '#3f6ea8', olho: { x: .102, y: .055, rx: .056, ry: .07, rz: .04, iris: .6 }, sobr: { cor: barba, w: .06, e: .02, x: .108, y: .146, contorno: .007, sai: .8 }, boca: { y: -.19, w: .085, h: .1, a: .3, b: .4, c: .335, labio: '#a3423a', dentes: true, eps: .006, traco: .007 } } });
 }
 
 export function criaLia(op = {}) {

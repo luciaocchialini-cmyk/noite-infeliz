@@ -10,17 +10,24 @@ const CAPITULOS = [
   ['prologo', () => import('./cenas/voo.js')], ['voo1', () => import('./cenas/voo.js')], ['sala', () => import('./cenas/sala.js')], ['voo2', () => import('./cenas/voo.js')], ['shopping', () => import('./cenas/shopping.js')],
   ['voo3', () => import('./cenas/voo.js')], ['entrega', () => import('./cenas/sala.js')], ['terror', () => import('./cenas/terror.js')], ['final', () => import('./cenas/final.js')],
 ];
+// temporada 2: Polo Morte
+const POLO = [
+  ['p_voo', () => import('./t2/voo2.js')], ['p_alfandega', () => import('./t2/vila.js')], ['p_vila', () => import('./t2/vila.js')], ['p_oficina', () => import('./t2/oficina.js')], ['p_ceia', () => import('./t2/ceia.js')], ['p_maquina', () => import('./t2/maquina.js')], ['p_correio', () => import('./t2/correio.js')],
+  ['p_nevasca', () => import('./t2/nevasca.js')], ['p_guarda', () => import('./t2/guarda.js')], ['p_bilhetes', () => import('./t2/guarda.js')], ['p_porao', () => import('./t2/porao.js')], ['p_torre', () => import('./t2/torre.js')], ['p_fim', () => import('./t2/fim2.js')],
+];
+const NOMES = { voo1: 'No trenó', sala: 'A sala da Lia', voo2: 'A caminho do shopping', shopping: 'O shopping', voo3: 'A tempestade', entrega: 'A entrega', terror: 'A casa do avesso', final: 'O final', p_alfandega: 'A alfândega', p_vila: 'A vila', p_oficina: 'A oficina', p_ceia: 'Amigo secreto', p_maquina: 'É pra presente?', p_correio: 'O correio', p_nevasca: 'A nevasca', p_guarda: 'De guarda', p_bilhetes: 'Mil e setecentos', p_porao: 'O porão', p_torre: 'Quase meia-noite', p_fim: 'A mesa grande' };
 // qual pacote de vozes cada capítulo usa
-const VOZES = { prologo: 'a1', voo1: 'a1', sala: 'a1', voo2: 'a1', shopping: 'a2', voo3: 'a3', entrega: 'a3', terror: 'a4', final: 'a5' };
+const VOZES = { p_voo: 'a6', p_alfandega: 'a6', p_vila: 'a6', p_oficina: 'a7', p_ceia: 'a7', p_maquina: 'a8', p_correio: 'a8', p_nevasca: 'a9', p_guarda: 'a9', p_bilhetes: 'a9', p_porao: 'a10', p_torre: 'a10', p_fim: 'a10', prologo: 'a1', voo1: 'a1', sala: 'a1', voo2: 'a1', shopping: 'a2', voo3: 'a3', entrega: 'a3', terror: 'a4', final: 'a5' };
 
 class Jogo {
   constructor(dados) {
-    const t = document.getElementById('tela'); this.salvo = new Salvo(dados); this.motor = new Motor(t); this.ent = new Entrada(t); this.som = new Som(); this.ui = new Interface(this); this.dlg = new Dialogo(this); this.corrida = 0; this.motor.aoFim = () => this.ent.fimDoQuadro(); this.motor.cadaQuadro.add((dt) => { this.ent.controle(); if (this.jogando) this.salvo.d.tempo += dt; });
+    const t = document.getElementById('tela'); this.salvo = new Salvo(dados); this.motor = new Motor(t); this.ent = new Entrada(t); this.som = new Som(); this.ui = new Interface(this); this.dlg = new Dialogo(this); this.corrida = 0; this.temporada = 1; this.motor.aoFim = () => this.ent.fimDoQuadro(); this.motor.cadaQuadro.add((dt) => { this.ent.controle(); if (this.jogando) (this.temporada === 2 ? this.salvo.d.t2 : this.salvo.d).tempo += dt; });
     this.ent.ouve((a) => { if (a === 'mapa' && this.jogando && !this.motor.pausado && this.atual?.planta && !document.querySelector('.veu')) return this.pausa('planta'); if (a !== 'pausa' && !(a === 'mapa' && document.querySelector('.desenho'))) return; const f = !this.motor.pausado && document.querySelector('.veu .fecha'); if (f) return f.click(); if (this.motor.pausado) this.ui.fechaPausa?.(); else if (this.jogando) this.pausa(); }); this.ent.aoRecusar = () => this.ui.recado('Clique e arraste para olhar em volta.', 4.5); this.ent.aoDestravar = () => { if (this.jogando && !this.motor.pausado && !this.semPausa) this.pausa(); };
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => this.liga(), { capture: true }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (this.jogando && !this.motor.pausado) this.pausa(); else this.som.pausa(true); } else if (!this.motor.pausado) this.som.pausa(false); });
     this.motor.aoPerder = () => { this.salvo.grava(); const v = this.ui.veu('<h2>O pisca-pisca queimou</h2><p>O navegador desligou a parte 3D para economizar memória. O seu progresso está guardado.</p><button class="bot verm">Religar</button>'); v.querySelector('.bot').onclick = () => location.reload(); }; this.aplicaOpcoes(true); globalThis.claude?.hot?.snapshot?.(() => ({ jogo: this.salvo.d }));
   }
   get atual() { return this.motor.atual; }
+  nomeCap(m) { return NOMES[m] || 'O começo'; }
   liga() { if (this.som.ctx?.state === 'running' || this.motor.pausado) return; this.som.liga(); }
   espera(s) { return this.motor.espera(s); }
   // promessa que morre junto com a partida, caso quem joga volte ao título
@@ -35,17 +42,17 @@ class Jogo {
   async entra(cena) { this.motor.poe(cena); try { this.motor.r.compile(cena.cena, cena.cam); } catch { /* compila no primeiro quadro */ } cena.atualiza?.(0.016, this.motor.t); return cena; }
   limpa() { this.corrida++; this.motor.esperas.length = 0; this.motor.animas.length = 0; this.motor.velocidade = 1; this.motor.pausado = false; this.dlg.zera(); this.som.calaFalas(); this.som.paraLacos(0.4); this.ui.limpa(); this.ui.terror(false); this.ent.modo = 'menu'; this.ent.destrava(); this.jogando = false; }
   async titulo() {
-    this.limpa(); const eu = this.corrida; this.som.pausa(false); const { titulo } = await import('./cenas/titulo.js'); if (eu !== this.corrida) return; const q = await titulo(this); if (eu !== this.corrida) return; if (q === 'novo') this.salvo.zeraHistoria(); this.historia(q === 'continua' ? this.salvo.d.marco : 'prologo');
+    this.limpa(); const eu = this.corrida; this.som.pausa(false); const { titulo } = await import('./cenas/titulo.js'); if (eu !== this.corrida) return; const q = await titulo(this); if (eu !== this.corrida) return; const [t, m] = q, d = this.salvo.d; if (m === 'novo') { if (t === 2) this.salvo.zeraT2(); else this.salvo.zeraHistoria(); } this.historia(m === 'continua' ? (t === 2 ? d.t2 : d).marco : t === 2 ? 'p_voo' : 'prologo');
   }
   async historia(de) {
-    const eu = this.corrida; this.jogando = true; let i = Math.max(0, CAPITULOS.findIndex((c) => c[0] === de)); this.ui.nivelBirra(this.salvo.d.birra);
-    while (i < CAPITULOS.length) { const [nome, carrega] = CAPITULOS[i]; this.salvo.marco(nome); const m = await this.carregando(async (p) => { const [mod] = await Promise.all([carrega(), this.som.pacote(VOZES[nome], p)]); return mod; }, 'Arrumando o próximo pedaço da história…'); if (eu !== this.corrida) return; const prox = await m[nome](this); if (eu !== this.corrida) return; i = prox ? CAPITULOS.findIndex((c) => c[0] === prox) : i + 1; }
-    this.salvo.d.marco = null; this.salvo.grava(); this.titulo();
+    const eu = this.corrida, L = POLO.some((c) => c[0] === de) ? POLO : CAPITULOS, t = (this.temporada = L === POLO ? 2 : 1); this.jogando = true; let i = Math.max(0, L.findIndex((c) => c[0] === de)); this.ui.nivelBirra(this.salvo.d.birra);
+    while (i < L.length) { const [nome, carrega] = L[i]; this.salvo.marco(nome, t); const m = await this.carregando(async (p) => { const [mod] = await Promise.all([carrega(), this.som.pacote(VOZES[nome], p)]); return mod; }, 'Arrumando o próximo pedaço da história…'); if (eu !== this.corrida) return; const prox = await m[nome](this); if (eu !== this.corrida) return; if (prox && !L.some((c) => c[0] === prox)) { this.salvo.marco(null, t); return this.historia(prox); } i = prox ? L.findIndex((c) => c[0] === prox) : i + 1; }
+    this.salvo.marco(null, t); this.titulo();
   }
 }
 
 async function comeca(dados) {
-  globalThis.acende(0.2); const J = (globalThis.jogo = new Jogo(dados)); const fontes = ["700 20px Mali", "500 20px Mali", "800 20px 'Baloo 2'", "600 20px 'Baloo 2'", '400 20px Shrikhand'].map((f) => document.fonts.load(f)); await Promise.race([Promise.allSettled(fontes), new Promise((f) => setTimeout(f, 3500))]); globalThis.acende(0.4); J.som.pacote('sfx', (u) => globalThis.acende(0.4 + u * 0.3)); await new Promise((f) => setTimeout(f, 30)); const cap = new URLSearchParams(location.search).get('cap'); if (cap && CAPITULOS.some((c) => c[0] === cap)) { document.getElementById('carga').classList.add('fora'); J.motor.comeca(); J.historia(cap); return; } await import('./cenas/titulo.js'); globalThis.acende(0.9); J.motor.comeca(); await J.titulo.call(J);
+  globalThis.acende(0.2); const J = (globalThis.jogo = new Jogo(dados)); const fontes = ["700 20px Mali", "500 20px Mali", "800 20px 'Baloo 2'", "600 20px 'Baloo 2'", '400 20px Shrikhand'].map((f) => document.fonts.load(f)); await Promise.race([Promise.allSettled(fontes), new Promise((f) => setTimeout(f, 3500))]); globalThis.acende(0.4); J.som.pacote('sfx', (u) => globalThis.acende(0.4 + u * 0.3)); await new Promise((f) => setTimeout(f, 30)); const cap = new URLSearchParams(location.search).get('cap'); if (cap && [...CAPITULOS, ...POLO].some((c) => c[0] === cap)) { document.getElementById('carga').classList.add('fora'); J.motor.comeca(); J.historia(cap); return; } await import('./cenas/titulo.js'); globalThis.acende(0.9); J.motor.comeca(); await J.titulo.call(J);
 }
 // se a página recarregar por causa de uma versão nova, o progresso volta pelo claude.hot
 const quente = globalThis.claude?.hot; let foi = false; const vai = (d) => { if (foi) return; foi = true; comeca(d).catch((e) => { console.error(e); globalThis.acende(0, 'Não consegui abrir o jogo neste navegador. Tente recarregar a página ou usar outro navegador.'); }); };

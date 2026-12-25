@@ -60,7 +60,7 @@ export class Motor {
   comeca() { if (this.rodando) return; this.rodando = true; this.ult = performance.now(); requestAnimationFrame(this._laco); }
   quadro(ms) {
     if (!this.rodando) return; requestAnimationFrame(this._laco); let dt = (ms - this.ult) / 1000; this.ult = ms; if (dt <= 0) return; this.mede(dt); dt = Math.min(dt, 0.05);
-    if (!this.pausado) { const n = this.velocidade; for (let i = 0; i < Math.max(1, Math.ceil(n)); i++) this.passo(n < 1 ? dt * n : dt); this.aoFim?.(); } if (!this.semDesenho) this.desenha(dt);
+    if (!this.pausado) { const n = this.velocidade; for (let i = 0; i < Math.max(1, Math.ceil(n)); i++) this.passo(n < 1 ? dt * n : dt); this.aoFim?.(); } if (!this.semDesenho) this.desenha(dt); if (this.foto) { const f = this.foto; this.foto = null; f(this.canvas); }
   }
   passo(dt) {
     this.t += dt; CLIMA.tempo.value = this.t;

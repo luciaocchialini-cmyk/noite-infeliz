@@ -28,7 +28,9 @@ export class Rena {
     this.pernas = []; for (const [x, z] of [[-.13, .26], [.13, .26], [-.13, -.36], [.13, -.36]]) { const m = new Mangueira(.072, .042, cor, MAT.base); contorna(m.malha, this.contorno); this.corpo.add(m.malha); const k = new Kit(); k.cil(.045, .062, .1, casco, { p: [0, -.03, 0], lados: 12 }); const c = malha(k, { contorno: this.contorno }); this.corpo.add(c); this.pernas.push({ m, c, x, z }); }
     this.humor(cleide ? 'tedio' : 'neutro'); this._a = V(); this._b = V(); this._d = V(); this._w = V(); this.olhar = null; this.update(.016);
   }
+  get pos() { return this.raiz.position; }
   humor(n) { this.rosto.humor(n); this.humorAtual = n; return this; }
+  viraPara(p, dt, k = 8) { const a = Math.atan2(p.x - this.pos.x, p.z - this.pos.z), d = Math.atan2(Math.sin(a - this.raiz.rotation.y), Math.cos(a - this.raiz.rotation.y)); this.raiz.rotation.y += d * suave(k, dt); return Math.abs(d); }
   olha(a) { this.olhar = a; }
   update(dt) {
     dt = Math.min(dt, .05); this.t += dt; this.fase += dt * (this.voa ? 7.5 + this.vel * .12 : this.vel * 4); const f = this.fase, v = this.voa ? 1 : Math.min(1, this.vel), H = HUMOR[this.humorAtual];

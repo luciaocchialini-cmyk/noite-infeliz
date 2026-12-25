@@ -1,10 +1,13 @@
 // Conversas: alguém fala, aparecem três etiquetas, o Papai Noel responde em voz alta e ouve a resposta.
-import { NOS, FALAS, PERSONAGENS } from './roteiro.js';
+import { NOS as N1, FALAS as F1, PERSONAGENS as P1 } from './roteiro.js';
+import { NOS2, FALAS2, PERSONAGENS2 } from './t2/roteiro2.js';
+import { TOTAL } from './salvar.js';
 import { ICO } from './interface.js';
 
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+export const NOS = { ...N1, ...NOS2 }, FALAS = { ...F1, ...FALAS2 }, PERSONAGENS = { ...P1, ...PERSONAGENS2 };
 const LIA = new Set(['lia', 'birra']);
-const ECO = { monstro: 0.5, sussurro: 0.2, quase: 0.25 };
+const ECO = { monstro: 0.5, sussurro: 0.2, quase: 0.25, caixa: 0.12, cano: 0.3, segredo: 0.2, dormindo: 0.12 };
 
 export class Dialogo {
   constructor(J) { this.J = J; this.at = null; this.sol = null; this.cx = null; J.motor.cadaQuadro.add((dt) => this.passo(dt)); }
@@ -35,14 +38,14 @@ export class Dialogo {
   }
   // conversa inteira de um nó do roteiro; devolve a última opção escolhida
   async conversa(id, { aoEscolher = null } = {}) {
-    const J = this.J, no = NOS[id], cena = J.atual, m = J.ent.modo, feitos = new Set(); let ult = null; J.ent.modo = 'menu'; J.ent.destrava(); J.ui.acao(null); J.ui.mostraToques(null); J.som.prepara([`${id}_f`, ...no.opcoes.flatMap((o) => [`d${o.n}n`, `d${o.n}r`])]); const eco = ECO[no.voz] ?? 0, lia = LIA.has(no.quem) && no.quem === 'lia' && no.ato !== 4; if (lia) J.ui.birroVe(true);
+    const J = this.J, no = NOS[id], cena = J.atual, m = J.ent.modo, feitos = new Set(); let ult = null; J.ent.modo = 'menu'; J.ent.destrava(); J.ui.acao(null); J.ui.mostraToques(null); J.som.prepara([`${id}_f`, ...no.opcoes.flatMap((o) => [`d${o.n}n`, `d${o.n}r`])]); const eco = ECO[no.voz] ?? 0, lia = no.quem === 'lia' && no.ato < 6 && no.ato !== 4, eu = no.eu || 'noel'; if (lia) J.ui.birroVe(true);
     if (no.fala) { cena.plano?.('abre', no.quem, id); if (no.pisca) cena.pisca?.(id); await this.linha({ quem: no.quem, texto: no.fala, clip: `${id}_f`, humor: no.h, fica: true, eco }); } else this.caixa().replaceChildren();
     for (;;) {
-      cena.plano?.('escolha', no.quem, id); const o = no.soResposta ? await J.vivo(this.trio(no.opcoes[0])) : await J.vivo(this.opcoes(no, feitos)); this.at?.f.para(); if (!o) break; feitos.add(o.n); ult = o; aoEscolher?.(o); cena.plano?.('noel', 'noel', id); await this.linha({ quem: 'noel', texto: o.noel, clip: `d${o.n}n`, humor: o.hn, eco: eco * 0.4 }); cena.plano?.('resposta', no.quem, id); if (o.da) Object.assign(J.salvo.d, o.da.presente ? { presente: o.da.presente } : {}); if (o.birra) J.mudaBirra(o.birra); await this.linha({ quem: no.quem, texto: o.r, clip: `d${o.n}r`, humor: o.h, eco }); this.marca(o.n); J.salvo.d.escolhas[id] = o.n; J.salvo.grava(); if (no.enigma ? o.certo : !no.livre || feitos.size === 3) break; await J.espera(0.12);
+      cena.plano?.('escolha', no.quem, id); const o = no.soResposta ? await J.vivo(this.trio(no.opcoes[0])) : await J.vivo(this.opcoes(no, feitos)); this.at?.f.para(); if (!o) break; feitos.add(o.n); ult = o; aoEscolher?.(o); cena.plano?.('noel', eu, id); await this.linha({ quem: eu, texto: o.noel, clip: `d${o.n}n`, humor: o.hn, eco: eco * 0.4 }); cena.plano?.('resposta', no.quem, id); if (o.da) Object.assign(J.salvo.d, o.da.presente ? { presente: o.da.presente } : {}); if (o.birra) J.mudaBirra(o.birra); await this.linha({ quem: no.quem, texto: o.r, clip: `d${o.n}r`, humor: o.h, eco }); this.marca(o.n); J.salvo.d.escolhas[id] = o.n; J.salvo.grava(); if (no.enigma ? o.certo : !no.livre || feitos.size === 3) break; await J.espera(0.12);
     }
     this.fecha(); if (lia) J.ui.birroVe(false); J.ent.modo = m; return ult;
   }
-  marca(n) { const novo = this.J.salvo.marca(n); this.J.ui.selos(novo); if (novo) { this.J.som.toca('selo', { vol: 0.5 }); if (this.J.salvo.total % 25 === 0) this.J.ui.recado(`${this.J.salvo.total} de 100 diálogos no álbum!`); } }
+  marca(n) { const novo = this.J.salvo.marca(n); this.J.ui.selos(novo); if (novo) { const t = n > 100 ? 2 : 1, q = this.J.salvo.conta(t); this.J.som.toca('selo', { vol: 0.5 }); if (q % 25 === 0) this.J.ui.recado(`${q} de ${TOTAL[t]} diálogos no álbum!`); } }
   // o último diálogo: três etiquetas iguais, porque só existe uma resposta certa
   trio(o) { const J = this.J, cx = this.caixa(), e = document.createElement('div'); e.className = 'opcoes'; e.innerHTML = [1, 2, 3].map((i) => `<button class="etiq"><i>${i}</i><span>${esc(o.noel)}</span></button>`).join(''); cx.append(e); return new Promise((ok) => { const v = () => { tira(); ok(o); }; e.onclick = (x) => x.target.closest('.etiq') && v(); const tira = J.ent.ouve((a) => ['um', 'dois', 'tres'].includes(a) && v()); this._tira = tira; }); }
 }

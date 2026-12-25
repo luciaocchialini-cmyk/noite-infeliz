@@ -11,7 +11,7 @@ export const app = {
   publicada, aoMudar(f) { avisa = f; f(); },
   get podeInstalar() { return publicada && !instalado() && (!!convite || maca); },
   async instala(ui) {
-    if (convite) { const c = convite; c.prompt(); const r = await c.userChoice; if (r.outcome === 'accepted') convite = null; return avisa(); }
+    if (convite) { const c = convite; convite = null; c.prompt(); await c.userChoice; return avisa(); }
     const v = ui.veu('<h2>Instalar no iPhone ou iPad</h2><p>No Safari, toque em <b>Compartilhar</b> e escolha <b>Adicionar à Tela de Início</b>. O jogo ganha um ícone e abre em tela cheia.</p><button class="bot verm">Entendi</button>', { fechar: () => v.remove() }); v.querySelector('.bot').onclick = () => v.remove();
   },
   async manda(ui) {
