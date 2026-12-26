@@ -4,7 +4,7 @@
 
 # Noite infeliz
 
-Jogo de Natal em 3D, para o navegador, todo falado em português, em duas temporadas. Começa fofo. Só começa.
+Jogo de Natal em 3D, para o navegador, todo falado em português, em três temporadas. Começa fofo. Só começa.
 
 **[Jogar agora](https://luciaocchialini-cmyk.github.io/noite-infeliz/)**
 
@@ -37,6 +37,21 @@ Um ano depois, a Lia viaja escondida no saco e desembarca no Polo Norte. Tem cei
 - Você joga com o Papai Noel e também com a Lia
 - Dá para jogar direto, sem terminar a primeira
 
+## Temporada 3: Hotel Páscoa Maldita
+
+Véspera de Páscoa, meia-noite menos um minuto. O Coelho sumiu, sobrou uma orelha de chocolate mordida, e a tempestade fechou a estrada. No Hotel Feriado, todo hóspede é uma festa do ano, todo hóspede tem um motivo, e os ovos da cozinha estão fazendo *crec*.
+
+| | |
+|---|---|
+| ![Fachada do Hotel Feriado, na chuva, com uma janela acesa](imagens/t3-hotel.jpg) | ![Jantar com os suspeitos à mesa](imagens/t3-jantar.jpg) |
+| ![Corredor do hotel que se repete](imagens/t3-corredor.jpg) | ![Fuga de carrinho de mala, com coelhos de chocolate atrás](imagens/t3-carrinho.jpg) |
+
+- 13 capítulos e 150 diálogos novos, todos com voz
+- Interrogatórios, um jantar de acusações, fuga de carrinho de mala e um corredor que não acaba
+- Coelhos de chocolate que só andam quando você não está olhando
+- No fim, quem aponta o culpado é você. Errar muda a história, e há mais de um final
+- Dá para jogar direto, sem terminar as outras
+
 ## Como jogar
 
 | Ação | Teclado e mouse | Celular |
@@ -58,7 +73,7 @@ O progresso fica salvo no navegador em que você joga.
 - **Android e computador (Chrome ou Edge):** abra o jogo e use o botão **Instalar**, no alto da tela de título.
 - **iPhone e iPad (Safari):** toque em **Compartilhar** e em **Adicionar à Tela de Início**.
 
-Depois de instalado, ele baixa os sons (32 MB) e abre até sem internet.
+Depois de instalado, ele baixa os sons (46 MB) e abre até sem internet.
 
 ## Rodar no computador
 
@@ -76,19 +91,20 @@ Depois, abra `http://localhost:8000`.
 - `js/roteiro.js`: todas as falas e os 100 diálogos
 - `js/cenas/`: título, voo, sala, shopping, terror e final
 - `js/t2/`: a temporada 2 inteira, com as falas em `js/t2/roteiro2.js` (cuidado, tem spoiler)
+- `js/t3/`: a temporada 3 inteira, com as falas em `js/t3/roteiro3.js` (spoiler também)
 - `js/arte/`: personagens, casa, cidade e lojas, tudo desenhado em código
 - `js/motor.js`: câmera, luz, contorno e efeitos de tela
 - `js/som.js` e `som/`: vozes, músicas e efeitos. `js/indice_som.js` diz onde cada som está
 - `js/app.js`, `sw.js` e `manifest.webmanifest`: instalação e uso sem internet
 - `icones/` e `imagens/`: logo, ícones e fotos
 
-Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`.
+Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`.
 
 ## Créditos
 
 - 3D: [three.js](https://threejs.org) r180, licença MIT (`vendor/three-LICENSE.txt`)
 - Letras: Shrikhand, Baloo 2 e Mali, licença SIL OFL 1.1 (pasta `licencas/`)
-- Voz do Papai Noel: gerada com [Kokoro](https://github.com/hexgrad/kokoro), licença Apache 2.0
+- Voz do Papai Noel e de alguns outros: gerada com [Kokoro](https://github.com/hexgrad/kokoro), licença Apache 2.0
 - Outras vozes: geradas com [Supertonic 3](https://github.com/supertone-inc/supertonic), modelo com licença OpenRAIL-M
 - Músicas: canções de Natal em domínio público e temas próprios, tocados com o banco de sons [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS)
 - Efeitos: feitos em código, mais três amostras CC0 do [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi)

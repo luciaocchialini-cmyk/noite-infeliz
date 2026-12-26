@@ -1,11 +1,12 @@
 // Conversas: alguém fala, aparecem três etiquetas, o Papai Noel responde em voz alta e ouve a resposta.
 import { NOS as N1, FALAS as F1, PERSONAGENS as P1 } from './roteiro.js';
 import { NOS2, FALAS2, PERSONAGENS2 } from './t2/roteiro2.js';
-import { TOTAL } from './salvar.js';
+import { NOS3, FALAS3, PERSONAGENS3 } from './t3/roteiro3.js';
+import { TOTAL, temporadaDe } from './salvar.js';
 import { ICO } from './interface.js';
 
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-export const NOS = { ...N1, ...NOS2 }, FALAS = { ...F1, ...FALAS2 }, PERSONAGENS = { ...P1, ...PERSONAGENS2 };
+export const NOS = { ...N1, ...NOS2, ...NOS3 }, FALAS = { ...F1, ...FALAS2, ...FALAS3 }, PERSONAGENS = { ...P1, ...PERSONAGENS2, ...PERSONAGENS3 };
 const LIA = new Set(['lia', 'birra']);
 const ECO = { monstro: 0.5, sussurro: 0.2, quase: 0.25, caixa: 0.12, cano: 0.3, segredo: 0.2, dormindo: 0.12 };
 
@@ -45,7 +46,7 @@ export class Dialogo {
     }
     this.fecha(); if (lia) J.ui.birroVe(false); J.ent.modo = m; return ult;
   }
-  marca(n) { const novo = this.J.salvo.marca(n); this.J.ui.selos(novo); if (novo) { const t = n > 100 ? 2 : 1, q = this.J.salvo.conta(t); this.J.som.toca('selo', { vol: 0.5 }); if (q % 25 === 0) this.J.ui.recado(`${q} de ${TOTAL[t]} diálogos no álbum!`); } }
+  marca(n) { const novo = this.J.salvo.marca(n); this.J.ui.selos(novo); if (novo) { const t = temporadaDe(n), q = this.J.salvo.conta(t); this.J.som.toca('selo', { vol: 0.5 }); if (q % 25 === 0) this.J.ui.recado(`${q} de ${TOTAL[t]} diálogos no álbum!`); } }
   // o último diálogo: três etiquetas iguais, porque só existe uma resposta certa
   trio(o) { const J = this.J, cx = this.caixa(), e = document.createElement('div'); e.className = 'opcoes'; e.innerHTML = [1, 2, 3].map((i) => `<button class="etiq"><i>${i}</i><span>${esc(o.noel)}</span></button>`).join(''); cx.append(e); return new Promise((ok) => { const v = () => { tira(); ok(o); }; e.onclick = (x) => x.target.closest('.etiq') && v(); const tira = J.ent.ouve((a) => ['um', 'dois', 'tres'].includes(a) && v()); this._tira = tira; }); }
 }

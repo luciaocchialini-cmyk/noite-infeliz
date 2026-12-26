@@ -7,7 +7,7 @@ export const RAPIDO = 40;
 
 export class Rota {
   constructor(J) { this.J = J; this.r = null; this.i = 0; this.turbo = false; this.cala = 0; this.carga = 0; this.tO = 0; J.motor.cadaQuadro.add((dt) => this.passo(dt)); }
-  dono(t) { return t === 2 ? this.J.salvo.d.t2 : this.J.salvo.d; }
+  dono(t) { return this.J.salvo.dono(t); }
   // fase nova: caderno em branco
   nova(cap, t) { const d = this.J.salvo.d, base = {}; for (const k of DO_CAPITULO) base[k] = copia(d[k]); this.r = this.dono(t).rota = { cap, l: [], base, onde: null }; this.i = 0; this.cala = 0; this.turbo = false; }
   pode(cap, t) { const r = this.dono(t).rota; if (!r || r.cap !== cap || !(r.l.length || r.onde)) return false; this.r = r; return true; }
@@ -30,7 +30,8 @@ export class Rota {
   fez(nome, v = null) { if (this.turbo) this.passou(nome); else this.anota('g', nome, v); }
   valor(nome, f) { const e = this.passou(nome); if (e) return e[2]; const v = f(); this.anota('g', nome, v); return v; }
   // trecho jogado: na volta, devolve o resultado guardado em vez de pedir para jogar de novo
-  async guarda(nome, f, le, poe) { const e = this.vez('g', nome, true); if (e) { poe?.(e[3]); this.consome(); return e[2]; } const r = await f(); this.anota('g', nome, r ?? null, le ? copia(le()) : null); return r; }
+  // e o que foi anotado lá dentro (falas, portas) já está contado no resultado
+  async guarda(nome, f, le, poe) { const e = this.vez('g', nome, true); if (e) { poe?.(e[3]); this.consome(); return e[2]; } const l = this.turbo ? null : this.r?.l, n = l?.length, r = await f(); if (l && l === this.r?.l && l.length > n) l.length = n; this.anota('g', nome, r ?? null, le ? copia(le()) : null); return r; }
   fim(id) { if (!this.turbo) this.anota('f', id); else if (this.vez('f', id)) this.consome(); }
   // fala já ouvida? então passa direto
   pula(id) { if (!this.turbo) return false; if (this.i >= this.r.l.length) { this.para(); return false; } if (this.vez('f', id)) this.consome(); return true; }

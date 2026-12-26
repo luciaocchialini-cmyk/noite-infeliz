@@ -7,7 +7,7 @@ const maca = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform =
 let convite = null, avisa = () => {};
 
 // aparece no canto da tela de título; mudar a cada atualização
-export const VERSAO = { n: '2.2', data: '26/12/2026' };
+export const VERSAO = { n: '3.0', data: '26/12/2026' };
 export const enderecoSom = (p) => (publicada ? `${p.arq}?v=${p.tam}` : p.arq);
 export const app = {
   publicada, aoMudar(f) { avisa = f; f(); },

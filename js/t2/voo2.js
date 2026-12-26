@@ -17,7 +17,7 @@ export function poeCarona(com, { fora = false } = {}) {
   const u0 = com.update.bind(com); const C = { g, s, tampa: t, lia: l, mexe: 0, tp: 0, y: fora ? 1.4 : 0.45 }; com.update = (dt) => { u0(dt); C.tp += dt; const m = C.mexe, q = C.tp; s.rotation.z = Math.sin(q * 21) * 0.07 * m; s.scale.set(1 + Math.sin(q * 17) * 0.05 * m, 1 + Math.cos(q * 19) * 0.06 * m, 1 + Math.sin(q * 17) * 0.05 * m); l.pos.y = C.y; if (l.raiz.visible) l.update(dt); }; return C;
 }
 
-class VooT2 extends Voo {
+export class VooT2 extends Voo {
   constructor(J, op = {}) { super(J, { ...op, saco: false }); this.car = poeCarona(this.com, { fora: !!op.fora }); this.lia = this.car.lia; this.atores.lia = this.lia; this.dBisc = this.dDrone = this.dIso = 1; this.falaBate = 'p1_bate'; }
   plano(tipo, quem, id) {
     const { x, y } = this.com.g.position, n = this.noel, l = this.lia, dentro = this.lia.raiz.visible, m = this.retrato; this.segueCam = null; this.sobe = this._so = tipo === 'escolha' ? 0.14 : 0.06; if (quem === 'cleide') { super.plano(tipo, quem); if (dentro) l.olha(this.com.cleide.cabeca); return; }
