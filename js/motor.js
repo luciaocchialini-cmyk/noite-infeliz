@@ -59,13 +59,13 @@ export class Motor {
   poe(cena) { this.atual?.sai?.(); this.atual = cena; if (cena) { cena.entra?.(); this.ajustaCam(); cena.aoQualidade?.(this.q); } }
   comeca() { if (this.rodando) return; this.rodando = true; this.ult = performance.now(); requestAnimationFrame(this._laco); }
   quadro(ms) {
-    if (!this.rodando) return; requestAnimationFrame(this._laco); let dt = (ms - this.ult) / 1000; this.ult = ms; if (dt <= 0) return; this.mede(dt); dt = Math.min(dt, 0.05);
+    if (!this.rodando) return; requestAnimationFrame(this._laco); let dt = (ms - this.ult) / 1000; this.ult = ms; if (dt <= 0 || this.turbo) return; this.mede(dt); dt = Math.min(dt, 0.05);
     if (!this.pausado) { const n = this.velocidade; for (let i = 0; i < Math.max(1, Math.ceil(n)); i++) this.passo(n < 1 ? dt * n : dt); this.aoFim?.(); } if (!this.semDesenho) this.desenha(dt); if (this.foto) { const f = this.foto; this.foto = null; f(this.canvas); }
   }
   passo(dt) {
     this.t += dt; CLIMA.tempo.value = this.t;
-    for (let i = this.animas.length - 1; i >= 0; i--) { const a = this.animas[i]; a.t += dt; const u = Math.min(1, a.t / a.dur); a.fn(a.curva(u), u); if (u >= 1) { this.animas.splice(i, 1); a.fim(); } }
-    for (let i = this.esperas.length - 1; i >= 0; i--) { const e = this.esperas[i]; if ((e.s -= dt) <= 0) { this.esperas.splice(i, 1); e.f(); } }
+    for (let i = this.animas.length - 1; i >= 0; i--) { const a = this.animas[i]; a.t += this.turbo ? dt * 40 : dt; const u = Math.min(1, a.t / a.dur); a.fn(a.curva(u), u); if (u >= 1) { this.animas.splice(i, 1); a.fim(); } }
+    for (let i = this.esperas.length - 1; i >= 0; i--) { const e = this.esperas[i]; if ((e.s -= this.turbo ? dt * 40 : dt) <= 0) { this.esperas.splice(i, 1); e.f(); } }
     for (const f of this.cadaQuadro) f(dt, this.t); this.atual?.atualiza?.(dt, this.t);
     const k = this._tr; if (k.t > 0) { k.t -= dt; const a = k.q * Math.max(0, k.t / k.dur) * this.menosTreme; this.treme.set((Math.random() - 0.5) * a, (Math.random() - 0.5) * a); } else this.treme.set(0, 0);
   }

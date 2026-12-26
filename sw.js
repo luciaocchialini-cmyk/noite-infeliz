@@ -41,6 +41,7 @@ const NUCLEO = [
   'js/motor.js',
   'js/roteiro.js',
   'js/salvar.js',
+  'js/rota.js',
   'js/som.js',
   'js/t2/caderno.js',
   'js/t2/ceia.js',

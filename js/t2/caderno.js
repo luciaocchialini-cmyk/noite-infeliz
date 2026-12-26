@@ -16,7 +16,7 @@ const LEG = { cracha: 'Eu, de duende', vila: 'A vila', oficina: 'Todo mundo na o
 
 // guarda o quadro que está na tela como foto; alvo é o presente azul, para o caderno circular depois
 export async function fotografa(J, nome, alvo, { mostra = true } = {}) {
-  const c = J.atual; await J.vivo(new Promise((ok) => {
+  if (J.rota.turbo) return; const c = J.atual; await J.vivo(new Promise((ok) => {
     if (J.motor.semDesenho) return ok(); J.motor.foto = (tela) => { try {
       const W = tela.width, H = tela.height, p = new THREE.Vector3(); (alvo.isObject3D ? alvo.getWorldPosition(p) : p.copy(alvo)); const dist = p.distanceTo(c.cam.position); p.project(c.cam); const bx = (p.x * 0.5 + 0.5) * W, by = (0.5 - p.y * 0.5) * H, w = Math.min(W, (H * 4) / 3), h = (w * 3) / 4, x = Math.max(0, Math.min(W - w, Math.min(Math.max((W - w) / 2, bx + w * 0.12 - w), bx - w * 0.12))), y = Math.max(0, Math.min(H - h, Math.min(Math.max((H - h) * 0.42, by + h * 0.14 - h), by - h * 0.14)));
       const q = document.createElement('canvas'); q.width = 384; q.height = 288; q.getContext('2d').drawImage(tela, x, y, w, h, 0, 0, 384, 288); J.salvo.d.t2.fotos[nome] = { s: q.toDataURL('image/jpeg', 0.74), x: +((bx - x) / w).toFixed(3), y: +((by - y) / h).toFixed(3), r: +Math.min(0.16, Math.max(0.055, 0.42 / dist)).toFixed(3) }; J.salvo.grava();

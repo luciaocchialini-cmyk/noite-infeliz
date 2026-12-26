@@ -38,10 +38,14 @@ export class Cena {
   // manda alguém andar por uma lista de pontos
   anda(b, pts, vel = 1.6, { olha = null } = {}) { this.movs = this.movs.filter((m) => m.b !== b || (m.ok(), false)); return new Promise((ok) => this.movs.push({ b, pts: pts.map((p) => p.clone()), vel, ok, olha })); }
   atualiza(dt, t) {
-    this.t = t; for (let i = this.movs.length - 1; i >= 0; i--) { const m = this.movs[i], p = m.pts[0]; const dx = p.x - m.b.pos.x, dz = p.z - m.b.pos.z, d = Math.hypot(dx, dz), pas = m.vel * dt; if (d <= pas + 0.02) { m.b.pos.x = p.x; m.b.pos.z = p.z; m.pts.shift(); if (!m.pts.length) { m.b.vel = 0; this.movs.splice(i, 1); m.ok(); } } else { m.b.pos.x += (dx / d) * pas; m.b.pos.z += (dz / d) * pas; m.b.vel += (m.vel - m.b.vel) * suave(9, dt); m.b.viraPara(p, dt, 9); this.passada(m.b, dt); } }
+    this.t = t; for (let i = this.movs.length - 1; i >= 0; i--) { const m = this.movs[i], p = m.pts[0]; const dx = p.x - m.b.pos.x, dz = p.z - m.b.pos.z, d = Math.hypot(dx, dz), pas = m.vel * dt * (this.J.motor.turbo ? 40 : 1); if (d <= pas + 0.02) { m.b.pos.x = p.x; m.b.pos.z = p.z; m.pts.shift(); if (!m.pts.length) { m.b.vel = 0; this.movs.splice(i, 1); m.ok(); } } else { m.b.pos.x += (dx / d) * pas; m.b.pos.z += (dz / d) * pas; m.b.vel += (m.vel - m.b.vel) * suave(9, dt); m.b.viraPara(p, dt, 9); this.passada(m.b, dt); } }
     this.logica?.(dt, t); for (const b of this.bonecos) if (b.raiz.visible) b.update(dt); this.camera(dt, t);
   }
   passada(b, dt, som = this.somPasso || 'passo', vol = 0.35) { b._ps = (b._ps || 0) + b.vel * dt; const q = b._passo || 0.62; if (b._ps > q) { b._ps = 0; this.J.som.toca(b.lia ? 'chinelo' : som, { vol: vol * (b.lia ? 0.5 : 1), tom: 0.92 + Math.random() * 0.16 }); } }
+  // lugar exato de quem joga, para o Continuar
+  rotaLivre() { return this.anda1 ? this.anda1.on : this.j ? this.on && !this.j.dentro : false; }
+  rotaLe() { const a = this.anda1, p = a ? a.b.pos : this.j.p; return [p.x, p.z, a ? a.b.raiz.rotation.y : this.j.yaw, ...(this.rotaMais?.le() || [])]; }
+  rotaPoe([x, z, y, ...mais]) { const a = this.anda1, p = a ? a.b.pos : this.j.p; p.x = x; p.z = z; if (a) { a.b.raiz.rotation.y = y; const l = this.atores.lia; if (this.cola && l && l !== a.b) { l.pos.set(x + 0.8, 0, z + 0.7); empurra(l.pos, 0.3, a.cols); } if (this.pts?.constructor && this.col) this.livre?.(a.b, true); } else this.j.yaw = y; if (mais.length) this.rotaMais?.poe(mais); }
   sai() { this.J.som.paraLacos(0.4); }
 }
 
@@ -55,14 +59,17 @@ export class Andarilho {
 
 // Setinha dourada que pula em cima do que importa.
 let _seta; const texSeta = () => (_seta ||= tela(128, 128, (g) => { g.lineJoin = 'round'; g.beginPath(); g.moveTo(24, 40); g.lineTo(104, 40); g.quadraticCurveTo(112, 40, 106, 50); g.lineTo(70, 106); g.quadraticCurveTo(64, 114, 58, 106); g.lineTo(22, 50); g.quadraticCurveTo(16, 40, 24, 40); g.fillStyle = '#ffc24a'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#3a2438'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(34, 48, 44, 8); }));
+export const chave = (q) => `${q.rotulo}@${q.p.x.toFixed(1)},${q.p.z.toFixed(1)}`;
 export class Pontos {
   constructor(cena, { setas = true } = {}) { this.cena = cena; this.l = []; this.setas = setas; this.on = true; this.perto = null; }
   poe(o) { const q = { r: 1.1, alto: 1.4, ativo: () => true, seta: true, ...o }; if (q.seta && this.setas) { q.s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texSeta(), transparent: true, depthTest: false, depthWrite: false, fog: false })); q.s.scale.setScalar(q.forte ? 0.42 : 0.28); q.s.renderOrder = 20; this.cena.cena.add(q.s); } this.l.push(q); return q; }
   tira(q) { const i = this.l.indexOf(q); if (i >= 0) this.l.splice(i, 1); if (q?.s) this.cena.cena.remove(q.s); if (this.perto === q) { this.perto = null; this.cena.J.ui.acao(null); } }
   limpa() { for (const q of [...this.l]) this.tira(q); }
+  // volta rápida: repete sozinho o que a pessoa já tinha feito
+  refaz(pos) { const R = this.cena.J.rota; if (!this.on || this.cena.J.dlg.ocupado) return; for (const q of this.l) { const e = q.ativo() && !q.semRota && R.vez('p', chave(q)); if (!e) continue; pos.x = e[2]; pos.z = e[3]; this.on = false; this.cena.J.ui.acao(null); this.perto = null; R.consome(); Promise.resolve(q.fn(q)).then(() => (this.on = true)); return; } }
   esconde() { for (const q of this.l) if (q.s) q.s.visible = false; }
   passo(t, pos) {
-    const J = this.cena.J; let m = null, md = 1e9; for (const q of this.l) { const at = q.ativo(), d = Math.hypot(q.p.x - pos.x, q.p.z - pos.z); if (q.s) { q.s.visible = at && this.on; const o = q.onde || q.p; q.s.position.set(o.x, (o.y || 0) + q.alto + Math.abs(Math.sin(t * 3.2 + o.x)) * 0.12, o.z); q.s.material.opacity = q.forte ? 1 : lim(1.6 - d * 0.22, 0.25, 0.9); } if (at && d < q.r && d < md) { m = q; md = d; } }
-    if (!this.on || J.dlg.ocupado) m = null; if (m !== this.perto) { this.perto = m; J.ui.acao(m ? m.rotulo : null); } if (m && J.ent.apertou('agir')) { J.ent.novo.delete('agir'); this.on = false; J.ui.acao(null); this.perto = null; Promise.resolve(m.fn(m)).then(() => (this.on = true)); }
+    const J = this.cena.J; if (J.rota.turbo) return this.refaz(pos); let m = null, md = 1e9; for (const q of this.l) { const at = q.ativo(), d = Math.hypot(q.p.x - pos.x, q.p.z - pos.z); if (q.s) { q.s.visible = at && this.on; const o = q.onde || q.p; q.s.position.set(o.x, (o.y || 0) + q.alto + Math.abs(Math.sin(t * 3.2 + o.x)) * 0.12, o.z); q.s.material.opacity = q.forte ? 1 : lim(1.6 - d * 0.22, 0.25, 0.9); } if (at && d < q.r && d < md) { m = q; md = d; } }
+    if (!this.on || J.dlg.ocupado) m = null; if (m !== this.perto) { this.perto = m; J.ui.acao(m ? m.rotulo : null); } if (m && J.ent.apertou('agir')) { J.ent.novo.delete('agir'); if (!m.semRota) J.rota.anota('p', chave(m), +pos.x.toFixed(2), +pos.z.toFixed(2), m.seta === false ? 1 : 0); this.on = false; J.ui.acao(null); this.perto = null; Promise.resolve(m.fn(m)).then(() => (this.on = true)); }
   }
 }

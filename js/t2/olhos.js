@@ -1,6 +1,6 @@
 // Primeira pessoa da temporada 2: mão com lanterna, câmera que balança, passos, pontos de ação e medo na tela.
 import * as THREE from '../../vendor/three.module.min.js';
-import { Cena, Pontos, empurra } from '../base.js';
+import { Cena, Pontos, empurra, chave } from '../base.js';
 import { V, Kit } from '../arte/geo.js';
 import { malha, halo, Faiscas, tela, MAT } from '../arte/materiais.js';
 import { criaLanterna } from '../arte/brinquedos.js';
@@ -11,8 +11,8 @@ const lim = (x, a, b) => Math.min(b, Math.max(a, x)), suave = (k, dt) => 1 - Mat
 let _mao; const matMao = () => (_mao ||= new THREE.MeshMatcapMaterial({ vertexColors: true, fog: false, matcap: tela(128, 128, (g, w, h) => { const r = g.createRadialGradient(44, 38, 4, 62, 60, 66); [[0, '#fff8ea'], [0.4, '#e6d3d6'], [0.5, '#b49bb8'], [0.76, '#8a70a0'], [0.86, '#57407a'], [1, '#33224f']].forEach(([a, b]) => r.addColorStop(a, b)); g.fillStyle = r; g.fillRect(0, 0, w, h); }) }));
 class PontosFP extends Pontos {
   passo(t, pos) {
-    const c = this.cena, J = c.J, f = c.frente; let m = null, md = 1e9; for (const q of this.l) { const at = q.ativo(), o = q.onde || q.p, dx = o.x - pos.x, dz = o.z - pos.z, d = Math.hypot(dx, dz), dp = Math.hypot(q.p.x - pos.x, q.p.z - pos.z), cos = d > 0.01 ? (dx * f.x + dz * f.z) / d : 1; if (q.s) { const v = at && this.on && c.on && dp < (q.forte ? 7 : 3.3) && c.grade.enxerga(pos.x, pos.z, q.p.x, q.p.z); q.s.visible = v; if (v) { q.s.position.set(o.x, (o.y || 0) + (q.sobre ?? 0.35) + Math.abs(Math.sin(t * 3.2 + o.x)) * 0.05, o.z); q.s.scale.setScalar(q.forte ? 0.17 : 0.11); q.s.material.opacity = lim((q.forte ? 2 : 1.3) - d * 0.3, 0.1, 0.95); } } if (at && dp < q.r && (cos > 0.5 || q.livre) && d < md) { m = q; md = d; } }
-    if (!this.on || !c.on || J.dlg.ocupado) m = null; if (m !== this.perto) { this.perto = m; J.ui.acao(m ? m.rotulo : null); } if (m && J.ent.apertou('agir')) { J.ent.novo.delete('agir'); this.on = false; J.ui.acao(null); this.perto = null; Promise.resolve(m.fn(m)).then(() => (this.on = true)); }
+    const c = this.cena, J = c.J, f = c.frente; if (J.rota.turbo) return void (c.on && this.refaz(pos)); let m = null, md = 1e9; for (const q of this.l) { const at = q.ativo(), o = q.onde || q.p, dx = o.x - pos.x, dz = o.z - pos.z, d = Math.hypot(dx, dz), dp = Math.hypot(q.p.x - pos.x, q.p.z - pos.z), cos = d > 0.01 ? (dx * f.x + dz * f.z) / d : 1; if (q.s) { const v = at && this.on && c.on && dp < (q.forte ? 7 : 3.3) && c.grade.enxerga(pos.x, pos.z, q.p.x, q.p.z); q.s.visible = v; if (v) { q.s.position.set(o.x, (o.y || 0) + (q.sobre ?? 0.35) + Math.abs(Math.sin(t * 3.2 + o.x)) * 0.05, o.z); q.s.scale.setScalar(q.forte ? 0.17 : 0.11); q.s.material.opacity = lim((q.forte ? 2 : 1.3) - d * 0.3, 0.1, 0.95); } } if (at && dp < q.r && (cos > 0.5 || q.livre) && d < md) { m = q; md = d; } }
+    if (!this.on || !c.on || J.dlg.ocupado) m = null; if (m !== this.perto) { this.perto = m; J.ui.acao(m ? m.rotulo : null); } if (m && J.ent.apertou('agir')) { J.ent.novo.delete('agir'); if (!m.semRota) J.rota.anota('p', chave(m), +pos.x.toFixed(2), +pos.z.toFixed(2), m.seta === false ? 1 : 0); this.on = false; J.ui.acao(null); this.perto = null; Promise.resolve(m.fn(m)).then(() => (this.on = true)); }
   }
 }
 export class Olhos extends Cena {

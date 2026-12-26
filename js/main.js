@@ -5,6 +5,7 @@ import { Som } from './som.js';
 import { Interface } from './interface.js';
 import { Salvo } from './salvar.js';
 import { Dialogo } from './dialogo.js';
+import { Rota } from './rota.js';
 
 const CAPITULOS = [
   ['prologo', () => import('./cenas/voo.js')], ['voo1', () => import('./cenas/voo.js')], ['sala', () => import('./cenas/sala.js')], ['voo2', () => import('./cenas/voo.js')], ['shopping', () => import('./cenas/shopping.js')],
@@ -21,7 +22,7 @@ const VOZES = { p_voo: 'a6', p_alfandega: 'a6', p_vila: 'a6', p_oficina: 'a7', p
 
 class Jogo {
   constructor(dados) {
-    const t = document.getElementById('tela'); this.salvo = new Salvo(dados); this.motor = new Motor(t); this.ent = new Entrada(t); this.som = new Som(); this.ui = new Interface(this); this.dlg = new Dialogo(this); this.corrida = 0; this.temporada = 1; this.motor.aoFim = () => this.ent.fimDoQuadro(); this.motor.cadaQuadro.add((dt) => { this.ent.controle(); if (this.jogando) (this.temporada === 2 ? this.salvo.d.t2 : this.salvo.d).tempo += dt; });
+    const t = document.getElementById('tela'); this.salvo = new Salvo(dados); this.motor = new Motor(t); this.ent = new Entrada(t); this.som = new Som(); this.ui = new Interface(this); this.dlg = new Dialogo(this); this.rota = new Rota(this); this.corrida = 0; this.temporada = 1; this.motor.aoFim = () => this.ent.fimDoQuadro(); this.motor.cadaQuadro.add((dt) => { this.ent.controle(); if (this.jogando && !this.rota.turbo) (this.temporada === 2 ? this.salvo.d.t2 : this.salvo.d).tempo += dt; });
     this.ent.ouve((a) => { if (a === 'mapa' && this.jogando && !this.motor.pausado && this.atual?.planta && !document.querySelector('.veu')) return this.pausa('planta'); if (a !== 'pausa' && !(a === 'mapa' && document.querySelector('.desenho'))) return; const f = !this.motor.pausado && document.querySelector('.veu .fecha'); if (f) return f.click(); if (this.motor.pausado) this.ui.fechaPausa?.(); else if (this.jogando) this.pausa(); }); this.ent.aoRecusar = () => this.ui.recado('Clique e arraste para olhar em volta.', 4.5); this.ent.aoDestravar = () => { if (this.jogando && !this.motor.pausado && !this.semPausa) this.pausa(); };
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => this.liga(), { capture: true }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (this.jogando && !this.motor.pausado) this.pausa(); else this.som.pausa(true); } else if (!this.motor.pausado) this.som.pausa(false); });
     this.motor.aoPerder = () => { this.salvo.grava(); const v = this.ui.veu('<h2>O pisca-pisca queimou</h2><p>O navegador desligou a parte 3D para economizar memória. O seu progresso está guardado.</p><button class="bot verm">Religar</button>'); v.querySelector('.bot').onclick = () => location.reload(); }; this.aplicaOpcoes(true); globalThis.claude?.hot?.snapshot?.(() => ({ jogo: this.salvo.d }));
@@ -34,20 +35,24 @@ class Jogo {
   vivo(p) { const c = this.corrida; return new Promise((ok, no) => Promise.resolve(p).then((v) => c === this.corrida && ok(v), (e) => c === this.corrida && no(e))); }
   aplicaOpcoes(so) { const o = this.salvo.d.op; for (const k of ['voz', 'musica', 'efeitos']) this.som.volume(k, o[k]); this.ent.sens = o.sens; this.ent.inverte = o.inverte; this.motor.menosTreme = o.treme && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.12; if (this._q !== o.qualidade) { this._q = o.qualidade; this.motor.poeQualidade(o.qualidade); } if (!so) this.salvo.grava(); }
   mudaBirra(n) { const d = this.salvo.d, a = d.birra; d.birra = Math.max(0, Math.min(10, d.birra + n)); this.ui.nivelBirra(d.birra); if (d.birra > a) { this.som.toca('birra', { vol: 0.6, tom: 0.8 + d.birra * 0.06 }); } else if (d.birra < a) this.som.toca('alivio', { vol: 0.5 }); }
-  pausa(aba) { if (this.motor.pausado) return; this.motor.pausado = true; this.ent.solta(); this.ent.destrava(); this.som.pausa(true); this._tiraPausa = this.ui.menuPausa(aba); }
+  pausa(aba) { if (this.motor.pausado || this.rota.turbo) return; if (this.rota.guardaLugar()) this.salvo.grava(); this.motor.pausado = true; this.ent.solta(); this.ent.destrava(); this.som.pausa(true); this._tiraPausa = this.ui.menuPausa(aba); }
   continua() { this.motor.pausado = false; this.som.paraAvulsa(); this.som.pausa(false); this.ent.solta(); if (this.ent.modo === 'primeira') this.ent.trava(); this.salvo.grava(); }
   // mostra o pisca-pisca enquanto algo demora
-  async carregando(p, texto = 'Só um instante…') { const el = document.getElementById('carga'); let mostrou = false; const id = setTimeout(() => { mostrou = true; globalThis.acende(0.1, texto); el.classList.remove('fora'); }, 220); const v = await p((u) => globalThis.acende(Math.max(0.1, u))); clearTimeout(id); if (mostrou) { globalThis.acende(1); setTimeout(() => el.classList.add('fora'), 160); } return v; }
+  // quem saiu da partida enquanto carregava não continua a história por trás
+  carregando(p, texto) { return this.vivo(this.carrega(p, texto)); }
+  async carrega(p, texto = 'Só um instante…') { if (this.rota.turbo) { this.rota.carga++; try { return await p(() => {}); } finally { this.rota.carga--; } } const el = document.getElementById('carga'); let mostrou = false; const id = setTimeout(() => { mostrou = true; globalThis.acende(0.1, texto); el.classList.remove('fora'); }, 220); const v = await p((u) => globalThis.acende(Math.max(0.1, u))); clearTimeout(id); if (mostrou) { globalThis.acende(1); setTimeout(() => { if (!this.rota.turbo) el.classList.add('fora'); }, 160); } return v; }
   // troca de cena: monta, aquece os materiais e só então mostra
-  async entra(cena) { this.motor.poe(cena); try { this.motor.r.compile(cena.cena, cena.cam); } catch { /* compila no primeiro quadro */ } cena.atualiza?.(0.016, this.motor.t); return cena; }
-  limpa() { this.corrida++; this.motor.esperas.length = 0; this.motor.animas.length = 0; this.motor.velocidade = 1; this.motor.pausado = false; this.dlg.zera(); this.som.calaFalas(); this.som.paraLacos(0.4); this.ui.limpa(); this.ui.terror(false); this.ent.modo = 'menu'; this.ent.destrava(); this.jogando = false; }
+  async entra(cena) { this.motor.poe(cena); if (!this.rota.turbo) try { this.motor.r.compile(cena.cena, cena.cam); } catch { /* compila no primeiro quadro */ } cena.atualiza?.(0.016, this.motor.t); return cena; }
+  limpa() { this.corrida++; this.rota.larga(); this.motor.esperas.length = 0; this.motor.animas.length = 0; this.motor.velocidade = 1; this.motor.pausado = false; this.dlg.zera(); this.som.calaFalas(); this.som.paraLacos(0.4); this.ui.limpa(); this.ui.terror(false); this.ent.modo = 'menu'; this.ent.destrava(); this.jogando = false; }
   async titulo() {
-    this.limpa(); const eu = this.corrida; this.som.pausa(false); const { titulo } = await import('./cenas/titulo.js'); if (eu !== this.corrida) return; const q = await titulo(this); if (eu !== this.corrida) return; const [t, m] = q, d = this.salvo.d; if (m === 'novo') { if (t === 2) this.salvo.zeraT2(); else this.salvo.zeraHistoria(); } this.historia(m === 'continua' ? (t === 2 ? d.t2 : d).marco : t === 2 ? 'p_voo' : 'prologo');
+    this.limpa(); const eu = this.corrida; this.som.pausa(false); const { titulo } = await import('./cenas/titulo.js'); if (eu !== this.corrida) return; const q = await titulo(this); if (eu !== this.corrida) return; const [t, m] = q, d = this.salvo.d; if (m === 'novo') { if (t === 2) this.salvo.zeraT2(); else this.salvo.zeraHistoria(); } this.historia(m === 'continua' ? (t === 2 ? d.t2 : d).marco : t === 2 ? 'p_voo' : 'prologo', m === 'continua');
   }
-  async historia(de) {
+  // joga a fase atual desde o começo
+  refazFase() { const t = this.temporada, m = this.rota.dono(t).marco; this.rota.restaura(t); this.limpa(); this.historia(m); }
+  async historia(de, volta = false) {
     const eu = this.corrida, L = POLO.some((c) => c[0] === de) ? POLO : CAPITULOS, t = (this.temporada = L === POLO ? 2 : 1); this.jogando = true; let i = Math.max(0, L.findIndex((c) => c[0] === de)); this.ui.nivelBirra(this.salvo.d.birra);
-    while (i < L.length) { const [nome, carrega] = L[i]; this.salvo.marco(nome, t); const m = await this.carregando(async (p) => { const [mod] = await Promise.all([carrega(), this.som.pacote(VOZES[nome], p)]); return mod; }, 'Arrumando o próximo pedaço da história…'); if (eu !== this.corrida) return; const prox = await m[nome](this); if (eu !== this.corrida) return; if (prox && !L.some((c) => c[0] === prox)) { this.salvo.marco(null, t); return this.historia(prox); } i = prox ? L.findIndex((c) => c[0] === prox) : i + 1; }
-    this.salvo.marco(null, t); this.titulo();
+    while (i < L.length) { const [nome, carrega] = L[i], exato = volta && this.rota.pode(nome, t); this.retomou = volta; volta = false; if (!exato) this.rota.nova(nome, t); this.salvo.marco(nome, t); const m = await this.carregando(async (p) => { const [mod] = await Promise.all([carrega(), this.som.pacote(VOZES[nome], p)]); return mod; }, 'Arrumando o próximo pedaço da história…'); if (eu !== this.corrida) return; if (exato) this.rota.corre(t); let prox; try { prox = await m[nome](this); } catch (e) { if (!this.rota.turbo) throw e; console.error(e); this.rota.restaura(t); this.limpa(); return this.historia(nome); } if (eu !== this.corrida) return; if (prox && !L.some((c) => c[0] === prox)) { this.rota.dono(t).rota = null; this.rota.r = null; this.salvo.marco(null, t); return this.historia(prox); } i = prox ? L.findIndex((c) => c[0] === prox) : i + 1; }
+    this.rota.dono(t).rota = null; this.rota.r = null; this.salvo.marco(null, t); this.titulo();
   }
 }
 
