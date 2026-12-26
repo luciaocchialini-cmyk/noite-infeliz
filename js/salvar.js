@@ -1,7 +1,7 @@
 // Progresso: selos do álbum, ponto da história e ajustes. Fica no navegador de quem joga.
 const CHAVE = 'noite-infeliz-v1';
 // o que é só da temporada 2
-const T2 = () => ({ marco: null, pistas: [], fotos: {}, brinq: [0, 0, 0], nome: 0, presas: 0, estrelas: 0, tempo: 0, guizo: 0 });
+const T2 = () => ({ marco: null, pistas: [], fotos: {}, brinq: [0, 0, 0], nome: 0, presas: 0, estrelas: 0, tempo: 0, guizo: 0, laco: 0 });
 export const TOTAL = { 1: 100, 2: 150 };
 const NOVO = () => ({ v: 1, t2: T2(), ultima: 1, fimT2: 0, marco: null, presente: null, vistos: [], escolhas: {}, finais: [], birra: 1, bisc: 0, pres1: 0, ped: [0, 0, 0], tentativas: 0, entregas: 0, abracos: 0, tempo: 0, op: { voz: 1, musica: 0.65, efeitos: 0.85, sens: 1, qualidade: 'auto', medroso: false, inverte: false, treme: true, legenda: 'normal' } });
 export class Salvo {

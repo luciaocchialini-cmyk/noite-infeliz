@@ -11,6 +11,9 @@ export class Entrada {
     document.addEventListener('pointerlockchange', () => { const t = document.pointerLockElement === area; if (this.travado && !t && this.modo === 'primeira') this.aoDestravar?.(); this.travado = t; });
   }
   aperta(a) { if (!this.baixo.has(a)) this.novo.add(a); this.baixo.add(a); for (const f of this.ouvintes) f(a); }
+  // dedo num botão da tela: vale o toque e também ficar segurando
+  prende(a, e) { this.baixo.delete(a); this.aperta(a); const id = e.pointerId, fim = (x) => { if (x.pointerId !== id) return; this.baixo.delete(a); for (const n of ['pointerup', 'pointercancel']) removeEventListener(n, fim, true); }; for (const n of ['pointerup', 'pointercancel']) addEventListener(n, fim, true); }
+  get dedo() { return this.joy.id !== null || this.olho.id !== null; }
   toca(a) { this.novo.add(a); for (const f of this.ouvintes) f(a); }
   solta() { this.baixo.clear(); this.joy = { x: 0, y: 0, id: null }; this.olho.id = null; this.aoJoy?.(null); }
   usaToque(v) { if (v !== this.toque) { this.toque = v; this.aoTrocar?.(v); } }
