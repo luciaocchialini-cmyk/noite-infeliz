@@ -4,7 +4,7 @@
 
 # Noite infeliz
 
-Jogo de Natal em 3D, para o navegador, todo falado em português, em três temporadas. Começa fofo. Só começa.
+Jogo de Natal em 3D, para o navegador, todo falado em português, em quatro temporadas. Começa fofo. Só começa.
 
 **[Jogar agora](https://luciaocchialini-cmyk.github.io/noite-infeliz/)**
 
@@ -52,6 +52,21 @@ Véspera de Páscoa, meia-noite menos um minuto. O Coelho sumiu, sobrou uma orel
 - No fim, quem aponta o culpado é você. Errar muda a história, e há mais de um final
 - Dá para jogar direto, sem terminar as outras
 
+## Temporada 4: Natal Jurássico
+
+Primeiro de abril. O telefone toca e uma voz conta que os dinossauros voltaram. O Papai Noel ri. A Lia ri. As renas riem. Aí o chão treme.
+
+| | |
+|---|---|
+| ![O Polo Norte cheio de pegadas gigantes, com dinossauros passando ao fundo](imagens/t4-polo.jpg) | ![Fuga na neve, com pernas gigantes no caminho](imagens/t4-fuga.jpg) |
+| ![Papai Noel e Lia chegando à Era dos Dinossauros](imagens/t4-selva.jpg) | ![Ninhos com ovos de várias cores ao pôr do sol](imagens/t4-ninhos.jpg) |
+
+- 13 capítulos e 150 diálogos novos, todos com voz
+- Verdade ou mentira: no dia primeiro de abril, olhe em volta antes de acreditar em alguém
+- Fugas, ovos para cuidar, uma trilha no escuro guiada só pelo ouvido e placas que mentem
+- Três finais, um deles para quem quase nunca se deixa enganar
+- Dá para jogar direto, sem terminar as outras
+
 ## Como jogar
 
 | Ação | Teclado e mouse | Celular |
@@ -92,13 +107,14 @@ Depois, abra `http://localhost:8000`.
 - `js/cenas/`: título, voo, sala, shopping, terror e final
 - `js/t2/`: a temporada 2 inteira, com as falas em `js/t2/roteiro2.js` (cuidado, tem spoiler)
 - `js/t3/`: a temporada 3 inteira, com as falas em `js/t3/roteiro3.js` (spoiler também)
+- `js/t4/`: a temporada 4 inteira, com as falas em `js/t4/roteiro4.js` (spoiler de novo)
 - `js/arte/`: personagens, casa, cidade e lojas, tudo desenhado em código
 - `js/motor.js`: câmera, luz, contorno e efeitos de tela
 - `js/som.js` e `som/`: vozes, músicas e efeitos. `js/indice_som.js` diz onde cada som está
 - `js/app.js`, `sw.js` e `manifest.webmanifest`: instalação e uso sem internet
 - `icones/` e `imagens/`: logo, ícones e fotos
 
-Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`.
+Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`. Na temporada 4: `j_trote`, `j_polo`, `j_fuga`, `j_rex`, `j_mamae`, `j_ninhos`, `j_prima`, `j_vozes`, `j_vulcao`, `j_abril`, `j_duas`, `j_mentira`, `j_fim`.
 
 ## Créditos
 

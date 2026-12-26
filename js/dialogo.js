@@ -2,13 +2,14 @@
 import { NOS as N1, FALAS as F1, PERSONAGENS as P1 } from './roteiro.js';
 import { NOS2, FALAS2, PERSONAGENS2 } from './t2/roteiro2.js';
 import { NOS3, FALAS3, PERSONAGENS3 } from './t3/roteiro3.js';
+import { NOS4, FALAS4, PERSONAGENS4 } from './t4/roteiro4.js';
 import { TOTAL, temporadaDe } from './salvar.js';
 import { ICO } from './interface.js';
 
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-export const NOS = { ...N1, ...NOS2, ...NOS3 }, FALAS = { ...F1, ...FALAS2, ...FALAS3 }, PERSONAGENS = { ...P1, ...PERSONAGENS2, ...PERSONAGENS3 };
-const LIA = new Set(['lia', 'birra']);
-const ECO = { monstro: 0.5, sussurro: 0.2, quase: 0.25, caixa: 0.12, cano: 0.3, segredo: 0.2, dormindo: 0.12 };
+export const NOS = { ...N1, ...NOS2, ...NOS3, ...NOS4 }, FALAS = { ...F1, ...FALAS2, ...FALAS3, ...FALAS4 }, PERSONAGENS = { ...P1, ...PERSONAGENS2, ...PERSONAGENS3, ...PERSONAGENS4 };
+const LIA = new Set(['lia', 'birra', 'falsa']);
+const ECO = { monstro: 0.5, sussurro: 0.2, quase: 0.25, caixa: 0.12, cano: 0.3, segredo: 0.2, dormindo: 0.12, raptor: 0.18 };
 
 export class Dialogo {
   constructor(J) { this.J = J; this.at = null; this.sol = null; this.cx = null; J.motor.cadaQuadro.add((dt) => this.passo(dt)); }
