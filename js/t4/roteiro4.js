@@ -375,7 +375,7 @@ export const FALAS4 = {
   j10_lista:   ['lia', 'A lista dele! Não é lista de vítima. É lista de quem ele já salvou.', { h: 'chocada' }],
   j10_mapa:    ['noel', 'Um desenho do céu. A estrela de rabo, dia por dia. Sempre maior.', { h: 'medo' }],
   j10_f1:      ['abril4', 'Eu abri o buraco pra acabar com o Natal! Ha! Eu sou muito mau!', { h: 'maluca' }],
-  j10_f1C:     ['abril4', 'Droga. Como você sabe? ... Eu nem consigo ser mau direito.', { h: 'triste' }],
+  j10_f1C:     ['abril4', 'Ora, bolas. Como você sabe? ... Eu nem consigo ser mau direito.', { h: 'triste' }],
   j10_f1E:     ['lia', 'Papai Noel, vilão não escreve “cuidado com os ovinhos” na lista.', { h: 'desconfiada' }],
   j10_f2:      ['abril4', 'Tem uma pedra do tamanho de uma cidade caindo do céu. Hoje. À meia-noite.', { h: 'serio' }],
   j10_f2C:     ['noel', 'Eu acredito em você.', { h: 'serio' }],
@@ -384,7 +384,7 @@ export const FALAS4 = {
   j10_naoeu:   ['noel', 'Lia... eu não estou segurando o seu braço.', { h: 'medo' }],
   // 11
   j11_escolhe: ['noel', 'Eu preciso escolher. Uma delas é a minha menina.', { h: 'medo' }],
-  j11_certo:   ['falsa', 'Não é a Lia... Não é a Lia... Droga!', { h: 'furiosa', voz: 'raptor' }],
+  j11_certo:   ['falsa', 'Não é a Lia... Não é a Lia... Ai, não!', { h: 'furiosa', voz: 'raptor' }],
   j11_abraco:  ['lia', 'Você acertou! Você sabia? Você sabia mesmo? Não responde.', { h: 'feliz' }],
   j11_irmaos:  ['raptor', 'A gente também tá com medo do céu. Ninguém nunca perguntou.', { h: 'triste' }],
   j11_noel:    ['noel', 'Venham também. Tem lugar para todos.', { h: 'fofa' }],

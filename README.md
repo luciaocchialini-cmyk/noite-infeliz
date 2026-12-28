@@ -37,7 +37,7 @@ Um ano depois, a Lia viaja escondida no saco e desembarca no Polo Norte. Tem cei
 - Você joga com o Papai Noel e também com a Lia
 - Dá para jogar direto, sem terminar a primeira
 
-## Temporada 3: Hotel Páscoa Maldita
+## Temporada 3: Hotel Páscoa Assombrada
 
 Véspera de Páscoa, meia-noite menos um minuto. O Coelho sumiu, sobrou uma orelha de chocolate mordida, e a tempestade fechou a estrada. No Hotel Feriado, todo hóspede é uma festa do ano, todo hóspede tem um motivo, e os ovos da cozinha estão fazendo *crec*.
 

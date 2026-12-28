@@ -16,7 +16,7 @@ const POLO = [
   ['p_voo', () => import('./t2/voo2.js')], ['p_alfandega', () => import('./t2/vila.js')], ['p_vila', () => import('./t2/vila.js')], ['p_oficina', () => import('./t2/oficina.js')], ['p_ceia', () => import('./t2/ceia.js')], ['p_maquina', () => import('./t2/maquina.js')], ['p_correio', () => import('./t2/correio.js')],
   ['p_nevasca', () => import('./t2/nevasca.js')], ['p_guarda', () => import('./t2/guarda.js')], ['p_bilhetes', () => import('./t2/guarda.js')], ['p_porao', () => import('./t2/porao.js')], ['p_torre', () => import('./t2/torre.js')], ['p_fim', () => import('./t2/fim2.js')],
 ];
-// temporada 3: Hotel Páscoa Maldita
+// temporada 3: Hotel Páscoa Assombrada
 const HOTEL = [
   ['h_viagem', () => import('./t3/viagem.js')], ['h_recepcao', () => import('./t3/recepcao.js')], ['h_hospedes', () => import('./t3/hospedes.js')], ['h_cozinha', () => import('./t3/cozinha.js')], ['h_quarto', () => import('./t3/quarto.js')], ['h_jantar', () => import('./t3/jantar.js')], ['h_corredor', () => import('./t3/corredor.js')], ['h_carrinho', () => import('./t3/carrinho.js')], ['h_baile', () => import('./t3/baile.js')], ['h_toca', () => import('./t3/toca.js')], ['h_acusa', () => import('./t3/acusa.js')], ['h_andar', () => import('./t3/andar.js')], ['h_fim', () => import('./t3/fim3.js')],
 ];
