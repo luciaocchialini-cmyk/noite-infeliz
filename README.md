@@ -4,7 +4,7 @@
 
 # Noite infeliz
 
-Jogo de Natal em 3D, para o navegador, todo falado em português, em cinco temporadas. Começa fofo. Só começa.
+Jogo de Natal em 3D, para o navegador, todo falado em português, em seis temporadas. Começa fofo. Só começa.
 
 **[Jogar agora](https://luciaocchialini-cmyk.github.io/noite-infeliz/)**
 
@@ -83,6 +83,22 @@ Dia das Mães. O Papai Noel e a Lia compram o presente, dão o laço e entregam 
 - Três finais, um deles para quem quase não faz barulho
 - Dá para jogar direto, sem terminar as outras
 
+## Temporada 6: Escola de Feitiços, Proibido Voar
+
+Volta às aulas. Chega uma carta que morde, com uma vassoura, uma varinha e duas regras: não voar e não fazer magia na frente dos outros. O Papai Noel esconde a barba e vira aluno novo. De noite, um professor muito educado anda pelos corredores apagando as velas.
+
+| | |
+|---|---|
+| ![A escola de feitiços numa ilha de nuvem, com o trenó chegando](imagens/t6-escola.jpg) | ![Papai Noel e Lia de uniforme na sala de aula](imagens/t6-aula.jpg) |
+| ![O professor de feitiço parado no corredor dos quadros](imagens/t6-professor.jpg) | ![Voo de vassoura à noite, desviando da luz das corujas de pedra](imagens/t6-voo.jpg) |
+
+- 15 capítulos e 180 diálogos novos, todos com voz
+- Uma escola inteira para explorar, com biblioteca, estufa, dormitório e lugares que não estão na planta
+- Vassoura e varinha de verdade, mas só com o olho da tela fechado: quadros, gatos e colegas contam tudo
+- Feitiços desenhados com o dedo ou com o mouse, e um assobio que leva o professor para o lado errado
+- Três finais, um deles para quem quase nunca é visto
+- Dá para jogar direto, sem terminar as outras
+
 ## Como jogar
 
 | Ação | Teclado e mouse | Celular |
@@ -92,6 +108,7 @@ Dia das Mães. O Papai Noel e a Lia compram o presente, dão o laço e entregam 
 | Soltar presente, agir | `E` ou espaço | Botão da mão ou do presente |
 | Olhar em volta (na fuga) | Mouse | Arraste o dedo na direita |
 | Lanterna e correr (na fuga) | `F` e `Shift` | Botões na tela |
+| Vassoura e assobio (temporada 6) | `Q` e `R` | Botões na tela |
 | Planta da casa (na fuga) | `M` | Desenho da casa, no alto |
 | Pausar | `P` ou `Esc` | Botão no alto |
 
@@ -125,13 +142,14 @@ Depois, abra `http://localhost:8000`.
 - `js/t3/`: a temporada 3 inteira, com as falas em `js/t3/roteiro3.js` (spoiler também)
 - `js/t4/`: a temporada 4 inteira, com as falas em `js/t4/roteiro4.js` (spoiler de novo)
 - `js/t5/`: a temporada 5 inteira, com as falas em `js/t5/roteiro5.js` (spoiler, claro)
+- `js/t6/`: a temporada 6 inteira, com as falas em `js/t6/roteiro6.js` (spoiler de carteirinha)
 - `js/arte/`: personagens, casa, cidade e lojas, tudo desenhado em código
 - `js/motor.js`: câmera, luz, contorno e efeitos de tela
 - `js/som.js` e `som/`: vozes, músicas e efeitos. `js/indice_som.js` diz onde cada som está
 - `js/app.js`, `sw.js` e `manifest.webmanifest`: instalação e uso sem internet
 - `icones/` e `imagens/`: logo, ícones e fotos
 
-Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`. Na temporada 4: `j_trote`, `j_polo`, `j_fuga`, `j_rex`, `j_mamae`, `j_ninhos`, `j_prima`, `j_vozes`, `j_vulcao`, `j_abril`, `j_duas`, `j_mentira`, `j_fim`. Na temporada 5: `m_sofa`, `m_mae`, `m_shopping`, `m_presente`, `m_caixa`, `m_gato`, `m_porao`, `m_tele`, `m_menina`, `m_cartas`, `m_sotao`, `m_quem`, `m_escuro`, `m_volta`, `m_fim`.
+Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`. Na temporada 4: `j_trote`, `j_polo`, `j_fuga`, `j_rex`, `j_mamae`, `j_ninhos`, `j_prima`, `j_vozes`, `j_vulcao`, `j_abril`, `j_duas`, `j_mentira`, `j_fim`. Na temporada 5: `m_sofa`, `m_mae`, `m_shopping`, `m_presente`, `m_caixa`, `m_gato`, `m_porao`, `m_tele`, `m_menina`, `m_cartas`, `m_sotao`, `m_quem`, `m_escuro`, `m_volta`, `m_fim`. Na temporada 6: `a_carta`, `a_aula`, `a_feitico`, `a_merenda`, `a_sinal`, `a_biblio`, `a_estufa`, `a_dormitorio`, `a_retrato`, `a_voo`, `a_relogio`, `a_zero`, `a_diretora`, `a_chamada`, `a_fim`.
 
 ## Créditos
 
