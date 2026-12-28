@@ -1,4 +1,4 @@
-// Temporada 3, "Hotel Páscoa Maldita": mais 150 diálogos, numerados de 251 a 400.
+// Temporada 3, "Hotel Páscoa Assombrada": mais 150 diálogos, numerados de 251 a 400.
 // Mesmo formato das outras temporadas. Sem `eu`, quem responde é o Papai Noel; com `eu: 'lia'`, é a Lia.
 
 const op = (n, noel, r, extra = {}) => ({ n, noel, r, ...extra });

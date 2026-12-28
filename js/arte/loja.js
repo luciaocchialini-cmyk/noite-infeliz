@@ -15,7 +15,7 @@ export const LOJAS = {
 export const LARG = 4.6;
 
 // letreiro pintado que brilha um pouco
-function letreiro(w, h, bg, borda, linhas, luz = 0.5) {
+export function letreiro(w, h, bg, borda, linhas, luz = 0.5) {
   const t = tela(1024, Math.round((1024 * h) / w), (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); const d = g.createLinearGradient(0, 0, 0, H); d.addColorStop(0, 'rgba(255,255,255,.22)'); d.addColorStop(0.5, 'rgba(255,255,255,0)'); d.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = d; g.fillRect(0, 0, W, H); g.lineWidth = 16; g.strokeStyle = borda; g.strokeRect(12, 12, W - 24, H - 24); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const [txt, y, tam, cor, fonte = "400 # 'Shrikhand', serif", sombra = '#3a2438'] of linhas) { let px = tam; g.font = fonte.replace('#', px + 'px'); while (g.measureText(txt).width > W - 90 && px > 14) { px -= 4; g.font = fonte.replace('#', px + 'px'); } g.lineWidth = px * 0.17; g.strokeStyle = sombra; g.strokeText(txt, W / 2, y * H); g.fillStyle = cor; g.fillText(txt, W / 2, y * H); } });
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), toon({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: luz, bordaForca: 0 }));
 }

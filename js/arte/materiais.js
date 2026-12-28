@@ -6,7 +6,7 @@ import { sorteio } from './geo.js';
 export const CLIMA = {
   borda: { value: new THREE.Color(0xfff0d8) }, bordaForca: { value: 0.22 },
   contornoLuz: { value: 1 }, contornoCor: { value: new THREE.Color(0x2a1226) },
-  rabisco: { value: 0 }, tempo: { value: 0 }, rabiscoTex: { value: null }, res: { value: new THREE.Vector2(1, 1) }, curva: { value: 0 },
+  rabisco: { value: 0 }, tempo: { value: 0 }, rabiscoTex: { value: null }, res: { value: new THREE.Vector2(1, 1) }, curva: { value: 0 }, sala: { value: 0 },
 };
 
 const RAMPA = /* glsl */`
@@ -17,15 +17,17 @@ vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
 
 function remenda(m, { luz = false, rabisca = false, bordaForca = 1 } = {}) {
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uBorda: CLIMA.borda, uBordaF: CLIMA.bordaForca, uRab: CLIMA.rabisco, uRabT: CLIMA.rabiscoTex, uTempo: CLIMA.tempo, uCurva: CLIMA.curva });
+    Object.assign(s.uniforms, { uBorda: CLIMA.borda, uBordaF: CLIMA.bordaForca, uRab: CLIMA.rabisco, uRabT: CLIMA.rabiscoTex, uTempo: CLIMA.tempo, uCurva: CLIMA.curva, uSala: m.userData.sala || CLIMA.sala });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform float uCurva;\n${luz ? 'attribute float luz; varying float vLuz;' : ''}\n${rabisca ? 'varying vec3 vMundo; varying vec3 vMundoN;' : ''}`)
       .replace('#include <project_vertex>', '#include <project_vertex>\n mvPosition.y -= uCurva * mvPosition.z * mvPosition.z; gl_Position = projectionMatrix * mvPosition;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${luz ? 'vLuz = luz;' : ''}\n${rabisca ? 'vMundo = (modelMatrix * vec4(position,1.)).xyz; vMundoN = normalize(mat3(modelMatrix)*normal);' : ''}`);
     s.fragmentShader = s.fragmentShader.replace('#include <gradientmap_pars_fragment>', RAMPA)
-      .replace('#include <common>', `#include <common>\nuniform vec3 uBorda; uniform float uBordaF; ${luz ? 'varying float vLuz;' : ''}\n${rabisca ? 'uniform float uRab; uniform sampler2D uRabT; uniform float uTempo; varying vec3 vMundo; varying vec3 vMundoN;' : ''}`)
+      .replace('#include <common>', `#include <common>\nuniform vec3 uBorda; uniform float uBordaF; uniform float uSala; ${luz ? 'varying float vLuz;' : ''}\n${rabisca ? 'uniform float uRab; uniform sampler2D uRabT; uniform float uTempo; varying vec3 vMundo; varying vec3 vMundoN;' : ''}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${luz ? 'totalEmissiveRadiance += diffuseColor.rgb * vLuz;' : ''}`)
       .replace('#include <opaque_fragment>', `
         float bRim = pow( 1.0 - saturate( dot( normalize( vViewPosition ), normal ) ), 2.6 );
+        // luz própria do cômodo (lâmpada acesa ou apagada), sem vazar pela parede
+        if ( uSala > 0.001 ) outgoingLight += diffuseColor.rgb * uSala * vec3( 1.0, 0.94, 0.84 ) * ( 0.6 + 0.4 * smoothstep( -0.35, 0.55, dot( normal, normalize( ( viewMatrix * vec4( 0.3, 0.85, 0.45, 0.0 ) ).xyz ) ) ) );
         vec3 luzTotal = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
         outgoingLight += uBorda * bRim * uBordaF * ${bordaForca.toFixed(2)} * ( 0.35 + 0.65 * saturate( normal.y * 0.5 + 0.6 ) ) * saturate( dot( luzTotal, vec3( 0.6 ) ) * 2.2 + 0.04 );
         ${rabisca ? `
@@ -45,6 +47,8 @@ const base = new THREE.MeshToonMaterial({ vertexColors: true }); remenda(base, {
 const baseRab = new THREE.MeshToonMaterial({ vertexColors: true }); remenda(baseRab, { luz: true, rabisca: true, bordaForca: 0.35 });
 const baseDupla = new THREE.MeshToonMaterial({ vertexColors: true, side: THREE.DoubleSide }); remenda(baseDupla, { luz: true });
 export const MAT = { base, cenario: baseRab, dupla: baseDupla };
+// liga tudo o que está dentro de um grupo a um botão de luz só dele: { value: 0 a 1 }
+export function luzPropria(g, sala) { const feito = new Map(), novo = (m) => { if (!feito.has(m)) { const n = remenda(new THREE.MeshToonMaterial({ vertexColors: true, side: m.side }), m === baseRab ? { luz: true, rabisca: true, bordaForca: 0.35 } : { luz: true }); n.userData.sala = sala; feito.set(m, n); } return feito.get(m); }; g.traverse((o) => { const m = o.material; if (!m?.isMeshToonMaterial) return; if (m === base || m === baseRab || m === baseDupla) o.material = novo(m); else m.userData.sala = sala; }); return sala; }
 
 export function toon(op = {}) { const { rabisca, bordaForca, ...o } = op; return remenda(new THREE.MeshToonMaterial(o), { rabisca, bordaForca }); }
 export function luzPura(cor, op = {}) { return new THREE.MeshBasicMaterial({ color: cor, ...op }); }
