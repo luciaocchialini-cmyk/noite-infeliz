@@ -4,6 +4,7 @@ import { PISTAS as PI2, SUSPEITOS as SU2 } from './roteiro2.js';
 import { PISTAS3, SUSPEITOS3 } from '../t3/roteiro3.js';
 import { PISTAS4, SUSPEITOS4 } from '../t4/roteiro4.js';
 import { PISTAS5, SUSPEITOS5 } from '../t5/roteiro5.js';
+import { PISTAS6, SUSPEITOS6 } from '../t6/roteiro6.js';
 
 const g = (d, c = '#3a2438', w = 3.4, f = 'none') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, svg = (s) => `<svg viewBox="0 0 48 48" aria-hidden="true">${s}</svg>`;
 export const RABISCO = {
@@ -35,6 +36,22 @@ Object.assign(RABISCO, {
   pantufa5: g('M6 34C6 24 16 25 24 22L36 20C42 24 43 30 42 37H8Z', O, 3, '#ff9ac0') + g('M12 25C8 14 14 12 16 23M20 23C19 12 25 13 23 22', O, 2.8, '#ffc6dc') + g('M13 30H13.500M20 30H20.500', O, 4), diario5p: g('M9 6H39V42H9Z', O, 3, '#6fb0e0') + g('M15 6V42', O, 2.8) + g('M27 29C19 23 20 16 27 20 34 16 35 23 27 29Z', '#c8383a', 2.6, '#ff8a9a') + g('M39 20H43V28H39', '#c98a1c', 3), bone5: g('M10 24C10 8 36 8 36 24Z', O, 3, '#f2a53a') + g('M10 24H45C43 30 34 28 26 28Z', O, 3, '#a05a24') + g('M17 14H27V20H17Z', O, 2.6, '#fff6e4') + g('M8 40H12M18 40H22M28 40H32', '#8a93a0', 4),
   cartas5p: g('M7 12H37V32H7Z', O, 3, '#fffdf2') + g('M7 13L22 24 37 13', O, 2.8) + g('M13 32V37H43V18H37', O, 2.8, 'none') + g('M31 25C25 21 26 16 31 19 36 16 37 21 31 25Z', '#c8383a', 2.4, '#ff8a9a'), passo5: g('M6 41H15V33H24V25H33V17H42V41Z', O, 3, '#c98a5a') + g('M32 11C25 6 27 0 32 4 37 0 39 6 32 11Z', '#c8383a', 2.4, '#ff8a9a'),
 });
+Object.assign(RABISCO, {
+  envelope6: g('M6 12H42V37H6Z', O, 3, '#fff3dc') + g('M6 13L24 27 42 13', O, 3) + g('M15 32L18 29 21 32 24 29 27 32 30 29 33 32', '#c8383a', 3),
+  cadeira6: g('M14 6V42M34 26V42M14 26H34V31H14', O, 3.4, '#d89a60') + g('M14 8H20V24H14Z', O, 3, '#d89a60') + g('M25 12V22H29C32 22 32 17 28 17 32 17 31 12 28 12Z', '#8a6ad0', 3),
+  vaga6: g('M8 7H40V41H8Z', O, 3, '#fffdf2') + g('M14 15H34M14 22H28', '#8a7a8a', 3) + g('M14 32H34', '#c8383a', 5),
+  janela6: g('M24 6a18 18 0 1 0 .1 0Z', O, 3.4, '#ffd45e') + g('M24 6V42M6 24H42', O, 3),
+  prato6: g('M5 28C10 38 38 38 43 28Z', O, 3, '#fff') + g('M12 27H36', '#f0a04a', 4) + g('M16 20C13 16 19 13 16 8M25 20C22 16 28 13 25 8M34 20C31 16 37 13 34 8', '#8a93a0', 3),
+  velas6: g('M18 20H30V42H18Z', O, 3, '#fff3dc') + g('M24 19V14', O, 3) + g('M27 12C33 9 31 4 37 5M30 15C36 14 37 9 43 11', '#8a93a0', 3),
+  matr6: g('M8 6H40V42H8Z', O, 3, '#fffdf2') + g('M14 14H33', O, 3) + g('M14 21H33', '#a8a0b0', 3) + g('M14 28H33', '#d0cad4', 3) + g('M14 35H33', '#ece8ee', 3),
+  chamar6: g('M6 20V29H14L30 39V10L14 20Z', O, 3, '#ffc24a') + g('M36 17C40 21 40 28 36 32M40 11C47 18 47 31 40 38', '#c8383a', 3),
+  vaso6p: g('M12 26H36L33 43H15Z', O, 3, '#c8603f') + g('M24 26V13', '#3f8a4a', 3.4) + g('M24 17C16 18 13 12 13 8 20 8 24 11 24 17ZM24 14C31 15 35 9 35 5 28 5 24 8 24 14Z', O, 2.6, '#7ac65a'),
+  camas6: g('M6 16V42M42 24V42M6 34H42', O, 3.4) + g('M7 24H41V34H7Z', O, 3, '#6fb0e0') + g('M9 19H18V25H9Z', O, 2.6, '#fff') + g('M28 14C24 9 25 6 28 8 32 6 32 10 28 14Z', '#c8383a', 2.4, '#ff8a9a'),
+  foto6p: g('M6 8H42V40H6Z', O, 3, '#fff3dc') + g('M16 20a4 4 0 1 0 .1 0ZM10 36C10 28 22 28 22 36', O, 2.8, '#c08af0') + '<path d="M31 17a5 5 0 1 0 .1 0M25 37C25 27 38 27 38 37" fill="none" stroke="#8a7a8a" stroke-width="2.600" stroke-dasharray="3 3"/>',
+  sete6: g('M24 5a19 19 0 1 0 .1 0Z', O, 3, '#fff6e4') + g('M24 24L15 32', O, 4) + g('M24 24L35 18', '#c8383a', 3.4),
+  regra6p: g('M4 17Q14 7 24 17Q14 27 4 17Z', O, 2.8, '#fff') + g('M24 33Q34 23 44 33Q34 43 24 33Z', O, 2.8, '#fff') + g('M14 17H14.500M34 33H34.500', '#e8a02a', 7),
+  nicolau6: g('M8 7H40V41H8Z', O, 3, '#7a1f2f') + g('M12 11H36V37H12Z', O, 2.4, '#fff3dc') + g('M17 31V18L26 31V18', '#c8383a', 3.4) + g('M31 18L31.500 18', '#c8383a', 5),
+});
 const LEG = { cracha: 'Eu, de duende', vila: 'A vila', oficina: 'Todo mundo na oficina', ceia: 'A ceia, antes de apagar', correio: 'O correio de noite' };
 
 // guarda o quadro que está na tela como foto; alvo é o presente azul, para o caderno circular depois
@@ -46,10 +63,10 @@ export async function fotografa(J, nome, alvo, { mostra = true } = {}) {
     } catch { /* sem foto, segue o jogo */ } ok(); }; }));
   J.som.toca('foto', { vol: 0.8 }); J.motor.fx.branco = 0.95; J.motor.muda({ branco: 0 }, 0.7); const f = J.salvo.d.t2.fotos[nome]; if (!f || !mostra) return; const e = document.createElement('div'); e.className = 'polaroid'; e.innerHTML = `<img alt=""><span>${LEG[nome] || ''}</span>`; e.firstChild.src = f.s; J.ui.el.append(e); setTimeout(() => e.remove(), 2700);
 }
-export const pista = (J, id) => { const t = J.temporada >= 3 ? J.temporada : 2; if (J.salvo.pista(id, t)) { J.som.toca('pista', { vol: 0.8 }); J.ui.pistaNova((t === 5 ? PISTAS5 : t === 4 ? PISTAS4 : t === 3 ? PISTAS3 : PI2)[id].t); } };
+export const pista = (J, id) => { const t = J.temporada >= 3 ? J.temporada : 2; if (J.salvo.pista(id, t)) { J.som.toca('pista', { vol: 0.8 }); J.ui.pistaNova((t === 6 ? PISTAS6 : t === 5 ? PISTAS5 : t === 4 ? PISTAS4 : t === 3 ? PISTAS3 : PI2)[id].t); } };
 
 export function caderno(ui, volta, { rever = false } = {}) {
-  const J = ui.J, tres = J.temporada >= 3, qua = J.temporada === 4, cinc = J.temporada === 5, PISTAS = cinc ? PISTAS5 : qua ? PISTAS4 : tres ? PISTAS3 : PI2, SUSPEITOS = cinc ? SUSPEITOS5 : qua ? SUSPEITOS4 : tres ? SUSPEITOS3 : SU2, d = tres ? { fotos: {}, ...J.salvo.dono(J.temporada) } : J.salvo.d.t2, tem = (p) => d.pistas.includes(p), fim = tem('primeiro'); const fotos = Object.entries(d.fotos).filter(([k]) => LEG[k]).map(([k, f], i) => `<figure style="--g:${[-3, 2, -1.5, 3, -2.5][i % 5]}deg"><div><img src="${f.s}" alt="${LEG[k]}">${fim ? `<i class="circ" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.r * 200}%;animation-delay:${0.5 + i * 0.55}s"></i>` : ''}</div><figcaption>${LEG[k]}</figcaption></figure>`).join('');
+  const J = ui.J, tres = J.temporada >= 3, qua = J.temporada === 4, cinc = J.temporada === 5, PISTAS = J.temporada === 6 ? PISTAS6 : cinc ? PISTAS5 : qua ? PISTAS4 : tres ? PISTAS3 : PI2, SUSPEITOS = J.temporada === 6 ? SUSPEITOS6 : cinc ? SUSPEITOS5 : qua ? SUSPEITOS4 : tres ? SUSPEITOS3 : SU2, d = tres ? { fotos: {}, ...J.salvo.dono(J.temporada) } : J.salvo.d.t2, tem = (p) => d.pistas.includes(p), fim = tem('primeiro'); const fotos = Object.entries(d.fotos).filter(([k]) => LEG[k]).map(([k, f], i) => `<figure style="--g:${[-3, 2, -1.5, 3, -2.5][i % 5]}deg"><div><img src="${f.s}" alt="${LEG[k]}">${fim ? `<i class="circ" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.r * 200}%;animation-delay:${0.5 + i * 0.55}s"></i>` : ''}</div><figcaption>${LEG[k]}</figcaption></figure>`).join('');
   const sus = SUSPEITOS.filter((s) => (s.entra ? tem(s.entra) : d.pistas.length)).map((s) => { const f = s.sai && tem(s.sai), c = s.id === 'azul'; return `<li class="${f ? 'fora' : ''}${c ? ' culpado' : ''}">${svg(RABISCO['s_' + s.id])}<b>${s.nome}</b>${f || c ? `<small>${s.porque}</small>` : '<small>suspeito!</small>'}</li>`; }).join('');
   const pis = d.pistas.filter((p) => PISTAS[p]).map((p) => `<li>${svg(RABISCO[p])}<div><b>${PISTAS[p].t}</b><p>${PISTAS[p].d}</p></div></li>`).join('');
   const v = ui.veu(`<div class="folha"><h2>Caderno da Lia</h2><p class="sub2">Investigação secreta. Se você não é a Lia, para de ler.</p>${fotos ? `<div class="fotos">${fotos}</div>` : ''}${sus ? `<h3>Suspeitos</h3><ul class="sus">${sus}</ul>` : ''}<h3>Pistas</h3>${pis ? `<ul class="pis">${pis}</ul>` : '<p>Ainda não achei nada. Mas eu tô de olho.</p>'}</div>${rever ? '<button class="bot verm">Descer ao porão</button>' : ''}`, { fechar: () => { v.remove(); volta(); }, classe: 'largo cad' }); const b = v.querySelector('.bot'); if (b) b.onclick = v.querySelector('.fecha').onclick; return v;
