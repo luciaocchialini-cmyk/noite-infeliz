@@ -169,6 +169,7 @@ svg.ic { width: 1.35em; height: 1.35em; display: block; fill: none; stroke: curr
 .passos5 { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: baseline; gap: 10px; padding: 6px 20px 8px; color: #fff6e4; background: #1b0d26e6; border: 3px solid #ffd45e; border-radius: 18px; pointer-events: none; } .passos5 b { font: 400 44px/1 'Shrikhand', serif; color: #ffd45e; } .passos5 small { font: 700 17px/1 'Baloo 2', sans-serif; }
 @media (max-height: 460px) { .veu:has(.cad5, .disj5, .tv5) h2 { font-size: 1.1rem; margin: 0; } .veu:has(.cad5, .disj5, .tv5) .charada { margin: 2px 0 4px; font-size: .85rem; } .veu .tv5 { width: 190px; border-width: 6px; margin-bottom: 4px; } .veu:has(.tv5) label { margin: 0; min-height: 34px; } .cad5 button { padding-block: 2px; } .veu:has(.cad5, .disj5) .bot { margin-top: 4px; padding-block: 6px; } }
 @media (max-width: 720px) { .abas .tl { display: none; } }
+@media (min-width: 900px) and (min-height: 481px) { .titulo .temps { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; } }
 @media (max-height: 480px) and (min-width: 640px) { .titulo .baixo, .titulo .menu, .titulo .temps { max-width: none; width: calc(100vw - 60px); } .temps .bot.temp { flex: 1 1 auto; } }
 
 /* temporada 6: o olho */

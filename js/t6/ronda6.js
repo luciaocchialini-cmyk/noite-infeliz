@@ -33,7 +33,7 @@ export class Ronda {
   larga(fala = true) { this.muda('procura'); this.nP = 0; this.tPensa = 1.8; this.visto = 0; this.musica(false); if (fala) this.fala('pf_sumiu', true); }
   proxima(longe) { const j = this.c.j.p, L = (this.c.rondaSo || RONDA6[this.andar] || []), d = (q) => Math.hypot(q[0] - j.x, q[1] - j.z); let M = L.filter((q) => (longe ? d(q) > 8 : Math.hypot(q[0] - this.p.x, q[1] - this.p.z) > 2)); if (!longe && Math.random() < 0.45) M = M.filter((q) => d(q) < 9); const q = sorte(M.length ? M : L); return q && this.vai(q[0] + Math.random() * 0.4 - 0.2, q[1] + Math.random() * 0.4 - 0.2); }
   trocou(de, para, e) {
-    if (this.estado === 'fora' || this.preso) return; const L = e.a.andar === de ? e.a : e.b, d = Math.hypot(L.p.x - this.p.x, L.p.z - this.p.z), atras = this.andar === de && this.perigo; if (this.c.soNoAndar && !this.c.soNoAndar.includes(para)) return void this.longe(4); this.longe(0); this.tFora = atras ? d / 2 + 3 : 10 + Math.random() * 8; this.atras = atras; this.porta = e;
+    if (this.estado === 'fora' || this.preso) return; const L = e.a.andar === de ? e.a : e.b, d = Math.hypot(L.p.x - this.p.x, L.p.z - this.p.z), atras = this.andar === de && this.perigo; if (this.c.soNoAndar && !this.c.soNoAndar.includes(para)) return void this.longe(4); this.longe(0); this.tFora = atras ? d / 2 + 3 : 6 + Math.random() * 5; this.atras = atras; this.porta = e;
   }
   // aparece onde ninguém espera: no caminho, longe do nariz de quem joga
   chega() {

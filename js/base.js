@@ -59,14 +59,14 @@ export class Andarilho {
 
 // Setinha dourada que pula em cima do que importa.
 let _seta; const texSeta = () => (_seta ||= tela(128, 128, (g) => { g.lineJoin = 'round'; g.beginPath(); g.moveTo(24, 40); g.lineTo(104, 40); g.quadraticCurveTo(112, 40, 106, 50); g.lineTo(70, 106); g.quadraticCurveTo(64, 114, 58, 106); g.lineTo(22, 50); g.quadraticCurveTo(16, 40, 24, 40); g.fillStyle = '#ffc24a'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#3a2438'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(34, 48, 44, 8); }));
-export const chave = (q) => `${q.rotulo}@${q.p.x.toFixed(1)},${q.p.z.toFixed(1)}`;
+export const chave = (q) => q.chave || `${q.rotulo}@${q.p.x.toFixed(1)},${q.p.z.toFixed(1)}`;
 export class Pontos {
   constructor(cena, { setas = true } = {}) { this.cena = cena; this.l = []; this.setas = setas; this.on = true; this.perto = null; }
   poe(o) { const q = { r: 1.1, alto: 1.4, ativo: () => true, seta: true, ...o }; if (q.seta && this.setas) { q.s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texSeta(), transparent: true, depthTest: false, depthWrite: false, fog: false })); q.s.scale.setScalar(q.forte ? 0.42 : 0.28); q.s.renderOrder = 20; this.cena.cena.add(q.s); } this.l.push(q); return q; }
   tira(q) { const i = this.l.indexOf(q); if (i >= 0) this.l.splice(i, 1); if (q?.s) this.cena.cena.remove(q.s); if (this.perto === q) { this.perto = null; this.cena.J.ui.acao(null); } }
   limpa() { for (const q of [...this.l]) this.tira(q); }
   // volta rápida: repete sozinho o que a pessoa já tinha feito
-  refaz(pos) { const R = this.cena.J.rota; if (!this.on || this.cena.J.dlg.ocupado) return; for (const q of this.l) { const e = q.ativo() && !q.semRota && R.vez('p', chave(q)); if (!e) continue; pos.x = e[2]; pos.z = e[3]; this.on = false; this.cena.J.ui.acao(null); this.perto = null; R.consome(); Promise.resolve(q.fn(q)).then(() => (this.on = true)); return; } }
+  refaz(pos) { const R = this.cena.J.rota; if (!this.on || this.cena.J.dlg.ocupado) return; for (const q of this.l) { const e = q.ativo() && (!q.semRota || q.rotaMao) && R.vez('p', chave(q)); if (!e) continue; pos.x = e[2]; pos.z = e[3]; this.on = false; this.cena.J.ui.acao(null); this.perto = null; R.consome(); Promise.resolve(q.fn(q)).then(() => (this.on = true)); return; } }
   esconde() { for (const q of this.l) if (q.s) q.s.visible = false; }
   passo(t, pos) {
     const J = this.cena.J; if (J.rota.turbo) return this.refaz(pos); let m = null, md = 1e9; for (const q of this.l) { const at = q.ativo(), d = Math.hypot(q.p.x - pos.x, q.p.z - pos.z); if (q.s) { q.s.visible = at && this.on; const o = q.onde || q.p; q.s.position.set(o.x, (o.y || 0) + q.alto + Math.abs(Math.sin(t * 3.2 + o.x)) * 0.12, o.z); q.s.material.opacity = q.forte ? 1 : lim(1.6 - d * 0.22, 0.25, 0.9); } if (at && d < q.r && d < md) { m = q; md = d; } }
