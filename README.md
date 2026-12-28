@@ -4,7 +4,7 @@
 
 # Noite infeliz
 
-Jogo de Natal em 3D, para o navegador, todo falado em português, em quatro temporadas. Começa fofo. Só começa.
+Jogo de Natal em 3D, para o navegador, todo falado em português, em cinco temporadas. Começa fofo. Só começa.
 
 **[Jogar agora](https://luciaocchialini-cmyk.github.io/noite-infeliz/)**
 
@@ -67,6 +67,22 @@ Primeiro de abril. O telefone toca e uma voz conta que os dinossauros voltaram. 
 - Três finais, um deles para quem quase nunca se deixa enganar
 - Dá para jogar direto, sem terminar as outras
 
+## Temporada 5: O Sapato Errado
+
+Dia das Mães. O Papai Noel e a Lia compram o presente, dão o laço e entregam com todo o carinho. O sapato não serve. Aí começa a maior birra da família, e desta vez não é a da Lia.
+
+| | |
+|---|---|
+| ![O casarão de três andares à noite, com as janelas acesas](imagens/t5-casarao.jpg) | ![A mãe da Lia recebendo a caixa de presente na sala](imagens/t5-presente.jpg) |
+| ![A mãe da Lia furiosa, de cabelo em pé e olhos brilhando](imagens/t5-furia.jpg) | ![O gato Bolota na almofada dele, no quarto de costura](imagens/t5-gato.jpg) |
+
+- 15 capítulos e 180 diálogos novos, todos com voz
+- Um casarão inteiro para explorar: porão, três andares e sótão, com planta no botão do mapa
+- Apague a luz e ela anda bem devagar. Ela também não entra no porão, no quarto da Lia nem onde tem pelo
+- Um mistério de família com pistas no caderno, cadeado, quadro de luz e uma televisão que fala
+- Três finais, um deles para quem quase não faz barulho
+- Dá para jogar direto, sem terminar as outras
+
 ## Como jogar
 
 | Ação | Teclado e mouse | Celular |
@@ -88,7 +104,7 @@ O progresso fica salvo no navegador em que você joga.
 - **Android e computador (Chrome ou Edge):** abra o jogo e use o botão **Instalar**, no alto da tela de título.
 - **iPhone e iPad (Safari):** toque em **Compartilhar** e em **Adicionar à Tela de Início**.
 
-Depois de instalado, ele baixa os sons (58 MB) e abre até sem internet.
+Depois de instalado, ele baixa os sons (72 MB) e abre até sem internet.
 
 ## Rodar no computador
 
@@ -108,13 +124,14 @@ Depois, abra `http://localhost:8000`.
 - `js/t2/`: a temporada 2 inteira, com as falas em `js/t2/roteiro2.js` (cuidado, tem spoiler)
 - `js/t3/`: a temporada 3 inteira, com as falas em `js/t3/roteiro3.js` (spoiler também)
 - `js/t4/`: a temporada 4 inteira, com as falas em `js/t4/roteiro4.js` (spoiler de novo)
+- `js/t5/`: a temporada 5 inteira, com as falas em `js/t5/roteiro5.js` (spoiler, claro)
 - `js/arte/`: personagens, casa, cidade e lojas, tudo desenhado em código
 - `js/motor.js`: câmera, luz, contorno e efeitos de tela
 - `js/som.js` e `som/`: vozes, músicas e efeitos. `js/indice_som.js` diz onde cada som está
 - `js/app.js`, `sw.js` e `manifest.webmanifest`: instalação e uso sem internet
 - `icones/` e `imagens/`: logo, ícones e fotos
 
-Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`. Na temporada 4: `j_trote`, `j_polo`, `j_fuga`, `j_rex`, `j_mamae`, `j_ninhos`, `j_prima`, `j_vozes`, `j_vulcao`, `j_abril`, `j_duas`, `j_mentira`, `j_fim`.
+Para testar um capítulo direto, abra a página com `?cap=` e um destes nomes: `prologo`, `voo1`, `sala`, `voo2`, `shopping`, `voo3`, `entrega`, `terror`, `final`. Na temporada 2: `p_voo`, `p_alfandega`, `p_vila`, `p_oficina`, `p_ceia`, `p_maquina`, `p_correio`, `p_nevasca`, `p_guarda`, `p_bilhetes`, `p_porao`, `p_torre`, `p_fim`. Na temporada 3: `h_viagem`, `h_recepcao`, `h_hospedes`, `h_cozinha`, `h_quarto`, `h_jantar`, `h_corredor`, `h_carrinho`, `h_baile`, `h_toca`, `h_acusa`, `h_andar`, `h_fim`. Na temporada 4: `j_trote`, `j_polo`, `j_fuga`, `j_rex`, `j_mamae`, `j_ninhos`, `j_prima`, `j_vozes`, `j_vulcao`, `j_abril`, `j_duas`, `j_mentira`, `j_fim`. Na temporada 5: `m_sofa`, `m_mae`, `m_shopping`, `m_presente`, `m_caixa`, `m_gato`, `m_porao`, `m_tele`, `m_menina`, `m_cartas`, `m_sotao`, `m_quem`, `m_escuro`, `m_volta`, `m_fim`.
 
 ## Créditos
 
