@@ -121,7 +121,7 @@ O progresso fica salvo no navegador em que você joga.
 - **Android e computador (Chrome ou Edge):** abra o jogo e use o botão **Instalar**, no alto da tela de título.
 - **iPhone e iPad (Safari):** toque em **Compartilhar** e em **Adicionar à Tela de Início**.
 
-Depois de instalado, ele baixa os sons (72 MB) e abre até sem internet.
+Depois de instalado, ele baixa os sons (85 MB) e abre até sem internet.
 
 ## Rodar no computador
 
